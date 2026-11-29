@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>AURA Pro v2 • Full Character Pop-Out & Real-Time Chat</title>
+    <title>AURA Pro • Secure Real-Time Chat, Reels & Stories</title>
     <style>
         :root {
             --bg-navy: #0B1021;
@@ -82,7 +82,7 @@
         .page.active { display: flex; animation: fadeIn 0.2s ease; }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-        /* ================= AUTH PAGE ================= */
+        /* ================= SECURE AUTH PAGE ================= */
         #authPage { background: linear-gradient(155deg, #4B5BD8 0%, #6D6EE6 48%, #B59CF2 100%); color: #FFFFFF; }
         .auth-screen-wrap { flex: 1; padding: calc(18px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom)) 16px; display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; }
         .auth-hero-top { text-align: center; margin-top: 2px; margin-bottom: 10px; }
@@ -96,13 +96,9 @@
         .auth-input-box .left-ico { color: #8B93A7; font-size: 15px; flex-shrink: 0; }
         .auth-input-box input { flex: 1; border: none; background: transparent; outline: none; font-size: 14px; color: #1E293B; font-weight: 500; min-width: 0; }
         .eye-toggle-btn { background: transparent; border: none; color: #8B93A7; font-size: 15px; cursor: pointer; flex-shrink: 0; }
-        .forgot-link-row { display: flex; justify-content: flex-end; }
-        .forgot-link-btn { background: transparent; border: none; color: #4F46E5; font-size: 12px; font-weight: 600; cursor: pointer; }
-        .auth-login-gradient-btn { width: 100%; padding: 12px; border: none; border-radius: 13px; background: linear-gradient(90deg, #5643CC 0%, #5F7CE8 100%); color: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(86, 67, 204, 0.35); }
-        .or-continue-divider { display: flex; align-items: center; gap: 10px; color: #9CA3AF; font-size: 12px; }
-        .or-continue-divider::before, .or-continue-divider::after { content: ""; flex: 1; height: 1px; background: #E5E7EB; }
-        .social-row-btns { display: flex; gap: 10px; }
-        .social-half-btn { flex: 1; background: #FFFFFF; border: 1.5px solid #E5E7EB; border-radius: 13px; padding: 9px 10px; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 700; color: #1E293B; cursor: pointer; }
+        .auth-login-gradient-btn { width: 100%; padding: 12px; border: none; border-radius: 13px; background: linear-gradient(90deg, #5643CC 0%, #5F7CE8 100%); color: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(86, 67, 204, 0.35); margin-top: 2px; }
+        .auth-consent-note { font-size: 11px; color: #64748B; text-align: center; line-height: 1.35; }
+        .auth-consent-note span { color: #4F46E5; font-weight: 700; text-decoration: underline; cursor: pointer; }
         .auth-bottom-signup { text-align: center; font-size: 13px; color: rgba(255, 255, 255, 0.92); margin-top: 10px; }
         .auth-bottom-signup span { font-weight: 800; text-decoration: underline; cursor: pointer; color: #FFFFFF; }
         .error-msg { color: #E11D48; font-size: 12px; text-align: center; display: none; font-weight: 700; }
@@ -118,6 +114,7 @@
         .header-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
         .chats-top-search-wrap { padding: 8px 12px 4px 12px; z-index: 25; flex-shrink: 0; width: 100%; }
         .chats-top-search-input { width: 100%; background: rgba(18, 26, 48, 0.95); border: 1.5px solid var(--border-glow); border-radius: 20px; padding: 10px 14px; color: #FFFFFF; font-size: 13.5px; outline: none; }
+        .chats-top-search-input:focus { border-color: var(--electric-cyan); }
         .chats-top-search-input::placeholder { color: var(--text-dim); }
         .icon-circle { background: rgba(255,255,255,0.07); border: 1px solid rgba(29, 140, 248, 0.3); color: #fff; width: 31px; height: 31px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13.5px; cursor: pointer; flex-shrink: 0; }
         .avatar-ring { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--electric-cyan); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; color: #fff; overflow: hidden; flex-shrink: 0; }
@@ -150,8 +147,8 @@
         .reel-bottom-meta { position: absolute; left: 12px; right: 66px; bottom: 20px; z-index: 20; background: rgba(4, 6, 14, 0.72); padding: 10px; border-radius: 16px; }
         .reel-caption-text { font-size: 13px; line-height: 1.35; color: #F1F5F9; margin-bottom: 6px; }
         .reel-audio-tag { display: inline-flex; align-items: center; gap: 6px; background: rgba(29, 140, 248, 0.22); border: 1px solid rgba(0, 212, 255, 0.35); padding: 4px 10px; border-radius: 12px; font-size: 11px; color: var(--electric-cyan); font-weight: 700; }
-        .reel-modal-sheet { position: absolute; inset: 0; background: rgba(5, 8, 17, 0.94); z-index: 120; display: none; flex-direction: column; justify-content: center; padding: 18px; }
-        .reel-comments-drawer { position: absolute; left: 0; right: 0; bottom: 0; height: 58%; background: #0F172A; border-top: 1.5px solid var(--electric-cyan); border-radius: 24px 24px 0 0; z-index: 130; display: none; flex-direction: column; padding: 14px; }
+        .reel-modal-sheet { position: fixed; inset: 0; background: rgba(5, 8, 17, 0.95); z-index: 160; display: none; flex-direction: column; justify-content: center; padding: 18px; }
+        .reel-comments-drawer { position: fixed; left: 0; right: 0; bottom: 0; height: 58%; background: #0F172A; border-top: 1.5px solid var(--electric-cyan); border-radius: 24px 24px 0 0; z-index: 160; display: none; flex-direction: column; padding: 14px; }
 
         #cameraPage { background: #050811; }
         .cam-viewport { position: relative; flex: 1; min-height: 0; width: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center; }
@@ -188,11 +185,18 @@
         .big-avatar { width: 74px; height: 74px; border-radius: 50%; border: 2.5px solid var(--electric-cyan); display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900; color: #fff; overflow: hidden; cursor: pointer; }
         .big-avatar img { width: 100%; height: 100%; object-fit: cover; }
         .aura-plus-banner { width: 100%; background: linear-gradient(135deg, rgba(255, 215, 0, 0.18), rgba(29, 140, 248, 0.25)); border: 1.5px solid var(--gold-plus); border-radius: 18px; padding: 11px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; }
+        .legal-grid-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; margin-top: 4px; }
+        .legal-mini-btn { background: rgba(255,255,255,0.05); border: 1px solid rgba(0, 212, 255, 0.35); color: #E2E8F0; border-radius: 12px; padding: 8px 6px; font-size: 10.5px; font-weight: 700; cursor: pointer; text-align: center; }
         .stats-row { display: flex; width: 100%; gap: 8px; margin-top: 4px; }
         .stat-box { flex: 1; background: rgba(255,255,255,0.04); border: 1px solid rgba(29, 140, 248, 0.25); border-radius: 14px; padding: 8px; }
         .stat-box h3 { font-size: 14.5px; color: var(--electric-cyan); }
         .stat-box span { font-size: 10px; color: var(--text-dim); }
         .signout-btn { background: rgba(255, 75, 110, 0.16); border: 1px solid #FF4B6E; color: #FF4B6E; padding: 11px; border-radius: 16px; font-size: 13.5px; font-weight: 800; cursor: pointer; width: 100%; }
+
+        /* Legal Modal */
+        .legal-modal-backdrop { position: fixed; inset: 0; background: rgba(4, 7, 17, 0.92); z-index: 190; display: none; align-items: center; justify-content: center; padding: 16px; }
+        .legal-modal-box { background: #0F172A; border: 1.5px solid var(--electric-cyan); border-radius: 22px; padding: 18px; width: 100%; max-height: 82dvh; display: flex; flex-direction: column; gap: 12px; }
+        .legal-modal-body { flex: 1; overflow-y: auto; font-size: 12.5px; line-height: 1.55; color: #E2E8F0; }
 
         /* ================= CHAT STREAM & FULL CHARACTER POP-OUT ================= */
         .in-chat-search-bar { display: none; padding: 8px 12px; background: rgba(15, 23, 42, 0.96); border-bottom: 1px solid rgba(0, 212, 255, 0.3); flex-shrink: 0; }
@@ -216,7 +220,6 @@
 
         .bottom-dock-wrapper { flex-shrink: 0; position: relative; padding: 0 10px calc(10px + env(safe-area-inset-bottom)) 10px; z-index: 30; width: 100%; }
 
-        /* Full-Character Peeker Zone Above Search/Chat Bar (Never Cropped) */
         .snap-peeker-zone {
             position: relative;
             display: none;
@@ -227,53 +230,20 @@
             z-index: 24;
             animation: popCharacterUp 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
-        .snap-peeker-zone.visible {
-            display: flex;
-        }
+        .snap-peeker-zone.visible { display: flex; }
         @keyframes popCharacterUp {
             from { opacity: 0; transform: translateY(18px) scale(0.92); }
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
-        .custom-meta-avatar-frame {
-            width: 68px;
-            height: 76px;
-            border-radius: 18px;
-            overflow: hidden;
-            border: 2px solid var(--electric-cyan);
-            background: #0F172A;
-            box-shadow: 0 0 14px rgba(0, 212, 255, 0.45);
-            display: none;
-            flex-shrink: 0;
-        }
-        .custom-meta-avatar-frame img,
-        .custom-meta-avatar-frame video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        /* Full Realistic Character SVG (Shows Head + Sunglasses + Hoodie + Gold Chain Completely) */
-        .gta-realistic-svg {
-            width: 72px;
-            height: 78px;
-            cursor: pointer;
-            flex-shrink: 0;
-            filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.45));
-        }
+        .custom-meta-avatar-frame { width: 68px; height: 76px; border-radius: 18px; overflow: hidden; border: 2px solid var(--electric-cyan); background: #0F172A; box-shadow: 0 0 14px rgba(0, 212, 255, 0.45); display: none; flex-shrink: 0; }
+        .custom-meta-avatar-frame img, .custom-meta-avatar-frame video { width: 100%; height: 100%; object-fit: cover; }
+        .gta-realistic-svg { width: 72px; height: 78px; cursor: pointer; flex-shrink: 0; filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.45)); }
 
         .snap-speech-bubble {
             background: linear-gradient(135deg, rgba(9, 15, 34, 0.97), rgba(18, 28, 56, 0.96));
-            border: 1.5px solid var(--electric-cyan);
-            border-radius: 16px;
-            padding: 7px 12px;
-            color: #fff;
-            font-size: 11.5px;
-            font-weight: 800;
-            line-height: 1.3;
-            flex: 1;
-            min-width: 0;
-            box-shadow: 0 4px 14px rgba(0, 212, 255, 0.25);
+            border: 1.5px solid var(--electric-cyan); border-radius: 16px;
+            padding: 7px 12px; color: #fff; font-size: 11.5px; font-weight: 800; line-height: 1.3; flex: 1; min-width: 0;
         }
         .viewer-role-tag { font-size: 9.5px; color: var(--electric-cyan); text-transform: uppercase; display: block; }
         .snap-speech-bubble .green-status { color: var(--online-green); display: inline-flex; align-items: center; gap: 4px; margin-top: 2px; }
@@ -287,7 +257,7 @@
 
         .snap-pill-msg { background: linear-gradient(135deg, rgba(29, 140, 248, 0.25), rgba(0, 212, 255, 0.2)); border: 1.5px solid var(--electric-cyan); padding: 9px 14px; border-radius: 18px; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px; cursor: pointer; }
         .snap-pill-msg.viewed { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.15); color: var(--text-dim); }
-        .snap-overlay { position: fixed; inset: 0; background: rgba(7, 11, 23, 0.97); z-index: 150; display: none; flex-direction: column; justify-content: space-between; padding: 20px; }
+        .snap-overlay { position: fixed; inset: 0; background: rgba(7, 11, 23, 0.97); z-index: 160; display: none; flex-direction: column; justify-content: space-between; padding: 20px; }
         .snap-viewer-top { display: flex; align-items: center; gap: 12px; }
         .progress-track { flex: 1; height: 4px; background: rgba(255,255,255,0.15); border-radius: 4px; overflow: hidden; }
         .progress-bar { height: 100%; width: 100%; background: var(--electric-cyan); }
@@ -303,7 +273,7 @@
 <div class="app-shell" id="appShell">
     <div class="toast-banner" id="toastBanner">✨ Notification</div>
 
-    <!-- ==================== PAGE 1: AUTHENTICATION PAGE ==================== -->
+    <!-- ==================== PAGE 1: SECURE AUTHENTICATION PAGE (NO ID/PASSWORD LEAK) ==================== -->
     <div class="page active" id="authPage">
         <div class="auth-screen-wrap">
             <div class="auth-hero-top">
@@ -328,31 +298,28 @@
                     </div>
                     <div>
                         <label class="auth-field-label">Bio / Status</label>
-                        <div class="auth-input-box"><span class="left-ico">⚡</span><input type="text" id="regBio" placeholder="Online & active"></div>
+                        <div class="auth-input-box"><span class="left-ico">⚡</span><input type="text" id="regBio" placeholder="Your status"></div>
                     </div>
                 </div>
 
                 <div>
-                    <label class="auth-field-label">Email or Username</label>
-                    <div class="auth-input-box"><span class="left-ico">✉️</span><input type="text" id="authUsername" placeholder="you@example.com" value="abhishek_dev"></div>
+                    <label class="auth-field-label">Username / Email</label>
+                    <div class="auth-input-box"><span class="left-ico">✉️</span><input type="text" id="authUsername" placeholder="Enter your username or email" autocomplete="off"></div>
                 </div>
 
                 <div>
                     <label class="auth-field-label">Password</label>
                     <div class="auth-input-box">
                         <span class="left-ico">🔒</span>
-                        <input type="password" id="authPassword" placeholder="••••••••" value="123456">
+                        <input type="password" id="authPassword" placeholder="Enter your password" autocomplete="off">
                         <button type="button" class="eye-toggle-btn" onclick="togglePasswordVisibility()">👁️</button>
                     </div>
                 </div>
 
-                <div class="forgot-link-row"><button type="button" class="forgot-link-btn" onclick="handleForgotPassword()">Forgot Password?</button></div>
                 <button type="button" class="auth-login-gradient-btn" id="authSubmitBtn" onclick="handleAuthSubmit()">Log In</button>
-                <div class="or-continue-divider">Or continue with</div>
 
-                <div class="social-row-btns">
-                    <button type="button" class="social-half-btn" onclick="quickDemoLogin('rohit_kumar', '123')"><span>G</span><span>Google</span></button>
-                    <button type="button" class="social-half-btn" onclick="toggleAuthMode('signup')"><span></span><span>Apple</span></button>
+                <div class="auth-consent-note">
+                    Protected by AURA Security • <span onclick="openLegalModal('terms')">Terms</span> • <span onclick="openLegalModal('privacy')">Privacy</span> • <span onclick="openLegalModal('guidelines')">Guidelines</span>
                 </div>
             </div>
 
@@ -360,7 +327,7 @@
         </div>
     </div>
 
-    <!-- ==================== PAGE 2: CHATS LIST ==================== -->
+    <!-- ==================== PAGE 2: CHATS LIST (ONLY ADDED FRIENDS + AURA AI) ==================== -->
     <div class="page" id="chatsListPage">
         <div class="neon-header">
             <div class="header-left">
@@ -374,7 +341,7 @@
         </div>
 
         <div class="chats-top-search-wrap">
-            <input type="text" class="chats-top-search-input" id="chatsFilterInput" placeholder="🔍 Search chats, @username or AURA AI..." oninput="renderChatsList()">
+            <input type="text" class="chats-top-search-input" id="chatsFilterInput" placeholder="🔍 Search your added chats or AURA AI..." oninput="renderChatsList()">
         </div>
 
         <div class="scroll-content" id="friendsChatList"></div>
@@ -490,18 +457,21 @@
         </div>
     </div>
 
-    <!-- ==================== PAGE 6: SEARCH ENGINE ==================== -->
+    <!-- ==================== PAGE 6: SEARCH & ADD BY EXACT USERNAME ==================== -->
     <div class="page" id="searchPage">
         <div class="neon-header">
             <div class="header-left">
                 <button class="icon-circle" onclick="navigateTo('chatsListPage')" style="border:none; background:transparent; font-size:20px;">←</button>
-                <h2 style="font-size:16.5px; font-weight:800;">🔍 Find Users & AI</h2>
+                <h2 style="font-size:16.5px; font-weight:800;">🔍 Find & Add Friend</h2>
             </div>
-            <div class="pill-tag" id="totalUsersBadge">0 Users</div>
+            <div class="pill-tag">Private Mode</div>
         </div>
 
         <div class="scroll-content">
-            <div class="search-box-wrap"><span class="search-icon">🔍</span><input type="text" class="search-input" id="userSearchInput" placeholder="Search name, @username, or bio..." oninput="renderSearchResults()"></div>
+            <div class="search-box-wrap">
+                <span class="search-icon">🔍</span>
+                <input type="text" class="search-input" id="userSearchInput" placeholder="Enter exact @username to add..." oninput="renderSearchResults()">
+            </div>
             <div id="searchResultsList" style="display:flex; flex-direction:column; gap:10px;"></div>
         </div>
 
@@ -514,7 +484,7 @@
         </div>
     </div>
 
-    <!-- ==================== PAGE 7: PROFILE & ACCOUNT CHANGER ==================== -->
+    <!-- ==================== PAGE 7: PROFILE, POLICIES, TERMS, GUIDELINES & ACCOUNT CHANGER ==================== -->
     <div class="page" id="profilePage">
         <div class="neon-header">
             <h2 style="font-size:17px; font-weight:800;">👤 My Profile</h2>
@@ -536,6 +506,13 @@
                         <p style="font-size:11px; color:#E2E8F0;">Unlock Golden Crown & 2x Streaks (₹99/mo)</p>
                     </div>
                     <span class="pill-tag" style="border-color:#FFD700; color:#FFD700;" id="auraPlusBtnText">Activate</span>
+                </div>
+
+                <!-- Terms, Policy & Guidelines Buttons inside Profile -->
+                <div class="legal-grid-btns">
+                    <button class="legal-mini-btn" onclick="openLegalModal('terms')">📜 Terms & Cond.</button>
+                    <button class="legal-mini-btn" onclick="openLegalModal('privacy')">🛡️ Privacy Policy</button>
+                    <button class="legal-mini-btn" onclick="openLegalModal('guidelines')">📌 Guidelines</button>
                 </div>
 
                 <div class="stats-row">
@@ -570,7 +547,7 @@
                 <div class="avatar-ring" id="roomAvatar">R</div>
                 <div style="min-width:0;">
                     <div style="display:flex; align-items:center; gap:6px;">
-                        <h3 id="roomName" style="font-size:14px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Rohit Kumar</h3>
+                        <h3 id="roomName" style="font-size:14px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Chat</h3>
                         <span class="streak-badge" id="roomStreakBadge">🔥 1</span>
                     </div>
                     <div class="online-status-row" id="roomPresenceRow">
@@ -591,7 +568,7 @@
         <div class="in-chat-search-bar" id="inChatSearchBar"><input type="text" id="inChatSearchInput" placeholder="Search messages in this chat..." oninput="renderRoomMessages()"></div>
 
         <div class="ai-quick-chips" id="aiQuickChips">
-            <button class="ai-chip-btn" onclick="sendQuickPrompt('AURA ऐप के सारे फीचर्स बताओ')">⚡ App Features</button>
+            <button class="ai-chip-btn" onclick="sendQuickPrompt('AURA ऐप के सारे फीचर्स और सिक्योरिटी बताओ')">⚡ App & Security</button>
             <button class="ai-chip-btn" onclick="sendQuickPrompt('Reels या 5-सेकंड Story कैसे डालें?')">🎬 Reels & 5s Story</button>
             <button class="ai-chip-btn" onclick="sendQuickPrompt('Instagram/Reels के लिए बेस्ट कैप्शन लिखो')">✨ Viral Captions</button>
             <button class="ai-chip-btn" onclick="sendQuickPrompt('25 * 48 कितना होता है?')">🧮 Math</button>
@@ -605,7 +582,6 @@
                 <button style="background:none; border:none; color:#FF5E7E; font-weight:900; font-size:14px; cursor:pointer; margin-left:8px;" onclick="cancelReplyTarget()">✖</button>
             </div>
             
-            <!-- Full Uncropped Character Zone Above Search/Chat Bar -->
             <div class="snap-peeker-zone" id="snapPeekerZone">
                 <div class="custom-meta-avatar-frame" id="customMetaAvatarFrame" onclick="onCharacterTap()">
                     <img id="customMetaCharImg" style="display:none;" alt="Viewer Character">
@@ -614,49 +590,27 @@
 
                 <svg class="gta-realistic-svg" id="defaultRealisticSvg" viewBox="0 0 180 185" onclick="onCharacterTap()">
                     <defs>
-                        <radialGradient id="realSkinGrad" cx="38%" cy="32%" r="65%">
-                            <stop offset="0%" stop-color="#FFE0C8"/>
-                            <stop offset="45%" stop-color="#E5A67B"/>
-                            <stop offset="82%" stop-color="#B8734A"/>
-                            <stop offset="100%" stop-color="#7D4424"/>
-                        </radialGradient>
-                        <linearGradient id="cyberJacketGrad" x1="0.15" y1="0" x2="0.85" y2="1">
-                            <stop offset="0%" stop-color="#384152"/>
-                            <stop offset="50%" stop-color="#1B212E"/>
-                            <stop offset="100%" stop-color="#05070B"/>
-                        </linearGradient>
-                        <linearGradient id="goldChainGrad" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#FFF5B8"/>
-                            <stop offset="50%" stop-color="#FFD700"/>
-                            <stop offset="100%" stop-color="#B8860B"/>
-                        </linearGradient>
-                        <linearGradient id="aviatorLensGrad" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.9"/>
-                            <stop offset="50%" stop-color="#0B132B" stop-opacity="0.95"/>
-                            <stop offset="100%" stop-color="#1D8CF8" stop-opacity="0.9"/>
-                        </linearGradient>
+                        <radialGradient id="realSkinGrad" cx="38%" cy="32%" r="65%"><stop offset="0%" stop-color="#FFE0C8"/><stop offset="45%" stop-color="#E5A67B"/><stop offset="82%" stop-color="#B8734A"/><stop offset="100%" stop-color="#7D4424"/></radialGradient>
+                        <linearGradient id="cyberJacketGrad" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0%" stop-color="#384152"/><stop offset="50%" stop-color="#1B212E"/><stop offset="100%" stop-color="#05070B"/></linearGradient>
+                        <linearGradient id="goldChainGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF5B8"/><stop offset="50%" stop-color="#FFD700"/><stop offset="100%" stop-color="#B8860B"/></linearGradient>
+                        <linearGradient id="aviatorLensGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00D4FF" stop-opacity="0.9"/><stop offset="50%" stop-color="#0B132B" stop-opacity="0.95"/><stop offset="100%" stop-color="#1D8CF8" stop-opacity="0.9"/></linearGradient>
                     </defs>
-                    <!-- Full Hoodie & Shoulders -->
                     <path d="M22 182 C24 132, 52 120, 90 120 C128 120, 156 132, 158 182 Z" fill="url(#cyberJacketGrad)" stroke="#00D4FF" stroke-width="1.5"/>
                     <path d="M62 122 L90 165 L118 122 Z" fill="#0B0E14"/>
                     <path d="M64 126 Q90 156 116 126" fill="none" stroke="url(#goldChainGrad)" stroke-width="4.5" stroke-linecap="round"/>
-                    <!-- Neck & Head -->
                     <path d="M72 100 L70 130 Q90 142 110 130 L108 100 Z" fill="url(#realSkinGrad)"/>
                     <path d="M55 44 C55 24, 125 24, 125 44 L124 76 C123 92, 108 106, 90 109 C72 106, 57 92, 56 76 Z" fill="url(#realSkinGrad)"/>
-                    <!-- Beard & Smirk -->
                     <path d="M56 74 C57 90, 72 107, 90 109 C108 107, 123 90, 124 74 L120 77 C118 89, 106 101, 90 102 C74 101, 62 89, 60 77 Z" fill="#17110E" fill-opacity="0.85"/>
                     <path d="M81 92 Q90 96 100 90" stroke="#6E352C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                    <!-- GTA Aviator Sunglasses -->
                     <path d="M58 56 L84 56 L81 70 Q70 73 60 68 Z" fill="url(#aviatorLensGrad)" stroke="#FFD700" stroke-width="1.6"/>
                     <path d="M96 56 L122 56 L120 68 Q110 73 99 70 Z" fill="url(#aviatorLensGrad)" stroke="#FFD700" stroke-width="1.6"/>
                     <line x1="84" y1="57" x2="96" y2="57" stroke="#FFD700" stroke-width="2"/>
-                    <!-- Full Hair -->
                     <path d="M54 54 C50 22, 72 12, 96 14 C118 16, 130 28, 126 54 C122 36, 112 31, 90 31 C68 31, 58 36, 54 54 Z" fill="#17110E"/>
                 </svg>
 
                 <div class="snap-speech-bubble" id="snapSpeechBubble">
                     <span class="viewer-role-tag" id="viewerRoleTag">👁️ MESSAGE VIEWER</span>
-                    <div id="bubbleViewerName">Rohit Kumar</div>
+                    <div id="bubbleViewerName">Viewer</div>
                     <div class="green-status" id="bubbleViewerStatus">Online & Seen <span class="green-dot"></span></div>
                 </div>
             </div>
@@ -673,6 +627,7 @@
         </div>
     </div>
 
+    <!-- 5s Snap / Story Viewer -->
     <div class="snap-overlay" id="snapOverlay" onclick="closeSnapViewer()">
         <div class="snap-viewer-top">
             <div class="progress-track"><div class="progress-bar" id="snapProgressBar"></div></div>
@@ -680,6 +635,18 @@
         </div>
         <div class="snap-stage" id="snapStage"></div>
         <p style="text-align:center; font-size:12px; color:var(--text-dim);">5 सेकंड में गायब हो जाएगा • Tap anywhere to close</p>
+    </div>
+
+    <!-- Terms, Privacy Policy & Guidelines Viewer Modal -->
+    <div class="legal-modal-backdrop" id="legalModalBackdrop" onclick="closeLegalModal()">
+        <div class="legal-modal-box" onclick="event.stopPropagation()">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3 id="legalModalTitle" style="color:var(--electric-cyan); font-size:15px;">📜 Terms & Conditions</h3>
+                <button class="icon-circle" style="width:28px; height:28px;" onclick="closeLegalModal()">✖</button>
+            </div>
+            <div class="legal-modal-body" id="legalModalBody"></div>
+            <button class="primary-btn" onclick="closeLegalModal()">I Understand & Accept</button>
+        </div>
     </div>
 </div>
 
@@ -723,36 +690,68 @@
 </script>
 
 <script>
-    const AURA_AI_USER = { username: "aura_ai", password: "ai", name: "AURA AI 🤖", bio: "Smart Assistant • Math • Coding • Captions ✨", color: "linear-gradient(135deg, #00D4FF, #7C4DFF)", photo: "", friends: [], isBot: true };
-    const defaultDirectory = [
-        AURA_AI_USER,
-        { username: "abhishek_dev", password: "123456", name: "Abhishek Dubey", bio: "Mobile Web Dev & AI Builder 🚀", color: "linear-gradient(135deg, #1D8CF8, #00D4FF)", photo: "", friends: ["rohit_kumar", "zayan_x", "ananya_art"], isPlus: false },
-        { username: "rohit_kumar", password: "123", name: "Rohit Kumar", bio: "Online & Ready to Chat 😎", color: "linear-gradient(135deg, #00E676, #00B0FF)", photo: "", friends: ["abhishek_dev", "zayan_x"] },
-        { username: "zayan_x", password: "123", name: "Zayan Verma", bio: "UI Designer & Gamer 🎮", color: "linear-gradient(135deg, #7C4DFF, #00D4FF)", photo: "", friends: ["abhishek_dev", "rohit_kumar"] },
-        { username: "ananya_art", password: "123", name: "Ananya Roy", bio: "Digital Illustrator ✨", color: "linear-gradient(135deg, #FF5E7E, #1D8CF8)", photo: "", friends: ["abhishek_dev"] },
-        { username: "dev_kabir", password: "123", name: "Kabir Sharma", bio: "Fullstack Explorer 💻", color: "linear-gradient(135deg, #00D4FF, #7C4DFF)", photo: "", friends: [] }
-    ];
+    // SHA-256 Password Hashing Helper (Never stores raw password)
+    async function hashPasswordSHA256(plainText) {
+        const encoder = new TextEncoder();
+        const data = encoder.encode(plainText);
+        const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+        return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    const AURA_AI_USER = {
+        username: "aura_ai",
+        name: "AURA AI 🤖",
+        bio: "Smart Assistant • Math • Coding • Captions ✨",
+        color: "linear-gradient(135deg, #00D4FF, #7C4DFF)",
+        photo: "",
+        isBot: true
+    };
+
     const defaultReels = [
-        { id: "reel_1", username: "rohit_kumar", name: "Rohit Kumar", color: "linear-gradient(135deg, #00E676, #00B0FF)", caption: "Night Drift Vibes 🏎️💨🔥 #AuraReels", audio: "Midnight Synthwave • Aura Beats ⚡", bgGradient: "linear-gradient(160deg, #0B1021 0%, #102A43 50%, #1D8CF8 100%)", icon: "🏎️", videoUrl: "", imageUrl: "", likes: 124, likedByMe: false, comments: [] },
-        { id: "reel_2", username: "ananya_art", name: "Ananya Roy", color: "linear-gradient(135deg, #FF5E7E, #1D8CF8)", caption: "Cyberpunk Neon Portrait ✨🎨 #DigitalArt #Aura", audio: "Electric Dreams • LoFi Mix 🎧", bgGradient: "linear-gradient(160deg, #1A0B2E 0%, #3B0D54 50%, #00D4FF 100%)", icon: "🎨", videoUrl: "", imageUrl: "", likes: 89, likedByMe: false, comments: [] }
+        { id: "reel_1", username: "aura_ai", name: "AURA AI 🤖", color: "linear-gradient(135deg, #00D4FF, #7C4DFF)", caption: "Welcome to AURA Pro • Secure Real-Time Chat & 9:16 Reels ⚡🔥", audio: "AURA Official Beats ⚡", bgGradient: "linear-gradient(160deg, #0B1021 0%, #102A43 50%, #1D8CF8 100%)", icon: "⚡", videoUrl: "", imageUrl: "", likes: 120, likedByMe: false, comments: [] }
     ];
 
-    let allUsers = JSON.parse(localStorage.getItem('aura_fb3_users')) || defaultDirectory;
+    let allUsers = JSON.parse(localStorage.getItem('aura_sec_users')) || [AURA_AI_USER];
     if (!allUsers.some(u => u.username === 'aura_ai')) allUsers.unshift(AURA_AI_USER);
-    let currentUser = JSON.parse(sessionStorage.getItem('aura_fb3_session_user')) || JSON.parse(localStorage.getItem('aura_fb3_current')) || null;
-    let chatHistories = JSON.parse(localStorage.getItem('aura_fb3_chats')) || {};
-    let publicStories = JSON.parse(localStorage.getItem('aura_fb3_stories')) || [];
-    let reelsList = JSON.parse(localStorage.getItem('aura_fb3_reels')) || defaultReels;
-    let streakMap = JSON.parse(localStorage.getItem('aura_fb3_streaks')) || { "abhishek_dev__rohit_kumar": 12, "abhishek_dev__aura_ai": 7 };
-    let seenReceiptsMap = JSON.parse(localStorage.getItem('aura_fb3_seen_receipts')) || {};
-    let typingStatusMap = JSON.parse(localStorage.getItem('aura_fb3_typing')) || {};
-    let presenceMap = JSON.parse(localStorage.getItem('aura_fb3_presence')) || {};
-    let savedCustomCharImg = localStorage.getItem('aura_fb3_custom_char_img') || "";
-    let customOpenRouterKey = localStorage.getItem('aura_fb3_openrouter_key') || "";
+
+    let currentUser = JSON.parse(sessionStorage.getItem('aura_sec_session_user')) || null;
+    let userFriendsMap = JSON.parse(localStorage.getItem('aura_sec_friends_map')) || {};
+    let chatHistories = JSON.parse(localStorage.getItem('aura_sec_chats')) || {};
+    let publicStories = JSON.parse(localStorage.getItem('aura_sec_stories')) || [];
+    let reelsList = JSON.parse(localStorage.getItem('aura_sec_reels')) || defaultReels;
+    let streakMap = JSON.parse(localStorage.getItem('aura_sec_streaks')) || {};
+    let seenReceiptsMap = JSON.parse(localStorage.getItem('aura_sec_seen_receipts')) || {};
+    let typingStatusMap = JSON.parse(localStorage.getItem('aura_sec_typing')) || {};
+    let presenceMap = JSON.parse(localStorage.getItem('aura_sec_presence')) || {};
+    let savedCustomCharImg = localStorage.getItem('aura_sec_custom_char_img') || "";
+    let customOpenRouterKey = localStorage.getItem('aura_sec_openrouter_key') || "";
 
     let authMode = 'login', activeChatPartner = null, replyingToMsg = null, idleHideTimer = null, snapViewTimeout = null, snapCountdownInterval = null, activeReelForComment = null, typingBroadcastTimeout = null, lastRenderedHash = "";
     let activeCameraStream = null, cameraFacingMode = 'user', currentCameraFilter = 'none', capturedSnapDataURL = null, isCharacterVisible = false, tapIdx = 0;
     const tapReactions = ['gta_boss', 'seen_popout'];
+
+    const LEGAL_DOCS = {
+        terms: {
+            title: "📜 Terms & Conditions",
+            html: `<p><b>1. Acceptance of Terms:</b> By creating an account or using AURA Pro, you agree to comply with these Terms & Conditions.</p><br><p><b>2. Account Security:</b> You are responsible for keeping your password confidential. Passwords are encrypted with SHA-256 hashing and other users' credentials are never exposed.</p><br><p><b>3. Content & Stories:</b> 5-second disappearing stories and reels are provided for creative expression. Do not upload illegal, copyrighted without permission, or harmful content.</p><br><p><b>4. AURA+ Membership:</b> Optional upgrade features may be toggled or managed in Profile settings.</p>`
+        },
+        privacy: {
+            title: "🛡️ Privacy Policy",
+            html: `<p><b>1. No Public User Directory Exposure:</b> AURA never lists registered users' emails, IDs, or passwords publicly on the login screen.</p><br><p><b>2. Private Connections:</b> You only chat with AURA AI or users whose exact @username you choose to add.</p><br><p><b>3. Real-Time Sync:</b> Messages, seen receipts, and presence indicators sync via your configured Firebase Realtime Database project (<code>snap-real-time</code>).</p>`
+        },
+        guidelines: {
+            title: "📌 Community Guidelines",
+            html: `<p><b>1. Respect & Safety:</b> Treat other users respectfully. Harassment, spam, or abusive behavior is strictly prohibited.</p><br><p><b>2. Authentic Identity:</b> Impersonating others or sharing misleading information is not allowed.</p><br><p><b>3. Safe Sharing:</b> Avoid sharing sensitive personal/financial details (like bank PINs or OTPs) in chats or stories.</p>`
+        }
+    };
+
+    function openLegalModal(type) {
+        const doc = LEGAL_DOCS[type] || LEGAL_DOCS.terms;
+        document.getElementById('legalModalTitle').innerHTML = doc.title;
+        document.getElementById('legalModalBody').innerHTML = doc.html;
+        document.getElementById('legalModalBackdrop').style.display = 'flex';
+    }
+    function closeLegalModal() { document.getElementById('legalModalBackdrop').style.display = 'none'; }
 
     function showToast(msg) { const toast = document.getElementById('toastBanner'); toast.innerText = msg; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2400); }
     function escapeHTML(str) { return String(str).replace(/[&<>'"]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag])); }
@@ -761,18 +760,28 @@
     function getRoomKey(u1, u2) { return [u1, u2].sort().join('__'); }
     function getStreakCount(u1, u2) { return streakMap[getRoomKey(u1, u2)] || 1; }
 
+    function getMyFriendsList() {
+        if (!currentUser) return [];
+        return userFriendsMap[currentUser.username] || [];
+    }
+
     function incrementStreak(u1, u2) {
         const key = getRoomKey(u1, u2);
-        const newVal = (streakMap[key] || 1) + (currentUser.isPlus ? 2 : 1);
+        const newVal = (streakMap[key] || 1) + (currentUser && currentUser.isPlus ? 2 : 1);
         streakMap[key] = newVal;
-        localStorage.setItem('aura_fb3_streaks', JSON.stringify(streakMap));
+        localStorage.setItem('aura_sec_streaks', JSON.stringify(streakMap));
         if (window.fbRealtime) window.fbRealtime.set(window.fbRealtime.ref(window.fbRealtime.db, `aura_streaks/${key}`), newVal).catch(() => {});
     }
 
+    // Store only non-sensitive public profile metadata in Firebase (never raw passwords)
     function syncUserToFirebase(userObj) {
         if (!window.fbRealtime || !userObj || userObj.isBot) return;
         window.fbRealtime.set(window.fbRealtime.ref(window.fbRealtime.db, `aura_users/${userObj.username}`), {
-            username: userObj.username, password: userObj.password, name: userObj.name, bio: userObj.bio, color: userObj.color, isPlus: !!userObj.isPlus
+            username: userObj.username,
+            name: userObj.name,
+            bio: userObj.bio,
+            color: userObj.color,
+            isPlus: !!userObj.isPlus
         }).catch(() => {});
     }
 
@@ -783,7 +792,7 @@
     }
 
     function updateActiveRoomPresenceUI() {
-        if (!activeChatPartner) return;
+        if (!activeChatPartner || !currentUser) return;
         const statusEl = document.getElementById('roomHeaderStatus');
         const dotEl = document.getElementById('roomPresenceDot');
         if (activeChatPartner.isBot) { statusEl.innerText = "24/7 Smart AI Online"; dotEl.className = "green-dot"; return; }
@@ -797,13 +806,22 @@
         }
     }
 
-    window.onFirebasePresenceSync = (fbObj) => { presenceMap = { ...presenceMap, ...fbObj }; localStorage.setItem('aura_fb3_presence', JSON.stringify(presenceMap)); updateActiveRoomPresenceUI(); if (document.getElementById('chatsListPage').classList.contains('active')) renderChatsList(); };
-    window.onFirebaseUsersSync = (fbObj) => { Object.values(fbObj).forEach(u => { if (u && u.username) { const i = allUsers.findIndex(x => x.username === u.username); if (i === -1) allUsers.push(u); else allUsers[i] = { ...allUsers[i], ...u }; } }); localStorage.setItem('aura_fb3_users', JSON.stringify(allUsers)); if (document.getElementById('chatsListPage').classList.contains('active')) renderChatsList(); };
-    window.onFirebaseChatsSync = (fbObj) => { Object.keys(fbObj).forEach(k => { chatHistories[k] = Object.values(fbObj[k] || {}).sort((a, b) => (a.ts || 0) - (b.ts || 0)); }); localStorage.setItem('aura_fb3_chats', JSON.stringify(chatHistories)); refreshActiveScreenRealtime(); };
-    window.onFirebaseSeenSync = (fbObj) => { seenReceiptsMap = { ...seenReceiptsMap, ...fbObj }; localStorage.setItem('aura_fb3_seen_receipts', JSON.stringify(seenReceiptsMap)); refreshActiveScreenRealtime(); };
+    window.onFirebasePresenceSync = (fbObj) => { presenceMap = { ...presenceMap, ...fbObj }; localStorage.setItem('aura_sec_presence', JSON.stringify(presenceMap)); updateActiveRoomPresenceUI(); if (document.getElementById('chatsListPage').classList.contains('active')) renderChatsList(); };
+    window.onFirebaseUsersSync = (fbObj) => {
+        Object.values(fbObj).forEach(u => {
+            if (u && u.username) {
+                const i = allUsers.findIndex(x => x.username === u.username);
+                if (i === -1) allUsers.push({ ...u, photo: "" });
+                else allUsers[i] = { ...allUsers[i], name: u.name, bio: u.bio, color: u.color, isPlus: !!u.isPlus };
+            }
+        });
+        localStorage.setItem('aura_sec_users', JSON.stringify(allUsers));
+    };
+    window.onFirebaseChatsSync = (fbObj) => { Object.keys(fbObj).forEach(k => { chatHistories[k] = Object.values(fbObj[k] || {}).sort((a, b) => (a.ts || 0) - (b.ts || 0)); }); localStorage.setItem('aura_sec_chats', JSON.stringify(chatHistories)); refreshActiveScreenRealtime(); };
+    window.onFirebaseSeenSync = (fbObj) => { seenReceiptsMap = { ...seenReceiptsMap, ...fbObj }; localStorage.setItem('aura_sec_seen_receipts', JSON.stringify(seenReceiptsMap)); refreshActiveScreenRealtime(); };
     window.onFirebaseTypingSync = (fbObj) => { typingStatusMap = { ...typingStatusMap, ...fbObj }; refreshActiveScreenRealtime(); };
-    window.onFirebaseStoriesSync = (fbObj) => { publicStories = Object.values(fbObj).sort((a, b) => (b.ts || 0) - (a.ts || 0)); localStorage.setItem('aura_fb3_stories', JSON.stringify(publicStories)); if (document.getElementById('storiesPage').classList.contains('active')) renderStoriesFeed(); };
-    window.onFirebaseStreaksSync = (fbObj) => { streakMap = { ...streakMap, ...fbObj }; localStorage.setItem('aura_fb3_streaks', JSON.stringify(streakMap)); };
+    window.onFirebaseStoriesSync = (fbObj) => { publicStories = Object.values(fbObj).sort((a, b) => (b.ts || 0) - (a.ts || 0)); localStorage.setItem('aura_sec_stories', JSON.stringify(publicStories)); if (document.getElementById('storiesPage').classList.contains('active')) renderStoriesFeed(); };
+    window.onFirebaseStreaksSync = (fbObj) => { streakMap = { ...streakMap, ...fbObj }; localStorage.setItem('aura_sec_streaks', JSON.stringify(streakMap)); };
 
     function refreshActiveScreenRealtime() {
         if (!currentUser) return;
@@ -836,47 +854,77 @@
     }
 
     function togglePasswordVisibility() { const i = document.getElementById('authPassword'); i.type = i.type === 'password' ? 'text' : 'password'; }
-    function handleForgotPassword() { const f = allUsers.find(x => x.username === (document.getElementById('authUsername').value.trim().toLowerCase() || 'abhishek_dev') && !x.isBot); showToast(f ? `🔑 Password: ${f.password}` : "💡 Demo: abhishek_dev / 123456"); }
-    function quickDemoLogin(u, p) { document.getElementById('authUsername').value = u; document.getElementById('authPassword').value = p; authMode = 'login'; handleAuthSubmit(); }
+
     function toggleAuthMode(forceMode = null) {
         authMode = forceMode || (authMode === 'login' ? 'signup' : 'login');
         const isSignup = authMode === 'signup';
         document.getElementById('authError').style.display = 'none';
         document.getElementById('signupFields').style.display = isSignup ? 'flex' : 'none';
         document.getElementById('authMainHeading').innerText = isSignup ? 'Create Account' : 'Welcome Back!';
-        document.getElementById('authSubHeading').innerText = isSignup ? 'Join AURA real-time chat in seconds' : 'Please sign in to continue to your account';
+        document.getElementById('authSubHeading').innerText = isSignup ? 'Create a secure AURA account' : 'Please sign in to continue to your account';
         document.getElementById('authSubmitBtn').innerText = isSignup ? 'Sign Up' : 'Log In';
         document.getElementById('authFooterSwitch').innerHTML = isSignup ? `Already have an account? <span onclick="toggleAuthMode('login')">Log In</span>` : `Don't have an account? <span onclick="toggleAuthMode('signup')">Sign Up</span>`;
     }
 
-    function handleAuthSubmit() {
-        const username = document.getElementById('authUsername').value.trim().toLowerCase().replace(/[^a-z0-9_]/g, '_');
-        const password = document.getElementById('authPassword').value.trim();
+    async function handleAuthSubmit() {
+        const rawUser = document.getElementById('authUsername').value.trim().toLowerCase();
+        const username = rawUser.replace(/[^a-z0-9_]/g, '_');
+        const password = document.getElementById('authPassword').value;
         const errBox = document.getElementById('authError');
-        if (!username || !password) { errBox.innerText = "Please enter email/username and password!"; errBox.style.display = 'block'; return; }
-        if (authMode === 'login') {
-            const found = allUsers.find(u => u.username === username && u.password === password && !u.isBot);
-            if (!found) { errBox.innerText = "Invalid credentials! Try 'Sign Up' or Demo."; errBox.style.display = 'block'; return; }
-            currentUser = found;
-        } else {
-            if (allUsers.some(u => u.username === username)) { errBox.innerText = "Username already taken!"; errBox.style.display = 'block'; return; }
-            const newUser = { username, password, name: (document.getElementById('regName').value || '').trim() || username, bio: (document.getElementById('regBio').value || '').trim() || "ऑनलाइन है ⚡", color: "linear-gradient(135deg, #1D8CF8, #00D4FF)", photo: "", friends: ["abhishek_dev", "rohit_kumar"].filter(f => f !== username), isPlus: false };
-            allUsers.push(newUser); currentUser = newUser;
+
+        if (!username || username.length < 3 || !password || password.length < 4) {
+            errBox.innerText = "Enter valid username/email (min 3 chars) & password (min 4 chars)!";
+            errBox.style.display = 'block';
+            return;
         }
-        localStorage.setItem('aura_fb3_users', JSON.stringify(allUsers));
-        sessionStorage.setItem('aura_fb3_session_user', JSON.stringify(currentUser));
-        localStorage.setItem('aura_fb3_current', JSON.stringify(currentUser));
+
+        const pwdHash = await hashPasswordSHA256(password);
+        let authVault = JSON.parse(localStorage.getItem('aura_sec_auth_vault') || '{}');
+
+        if (authMode === 'login') {
+            if (!authVault[username] || authVault[username].hash !== pwdHash) {
+                errBox.innerText = "Invalid credentials! Sign Up if new.";
+                errBox.style.display = 'block';
+                return;
+            }
+            currentUser = allUsers.find(u => u.username === username) || {
+                username, name: authVault[username].name || username, bio: "Online • Secure User ⚡", color: "linear-gradient(135deg, #1D8CF8, #00D4FF)", photo: "", isPlus: false
+            };
+        } else {
+            if (authVault[username]) {
+                errBox.innerText = "This username already exists! Use Log In.";
+                errBox.style.display = 'block';
+                return;
+            }
+            const displayName = (document.getElementById('regName').value || '').trim() || username;
+            const bio = (document.getElementById('regBio').value || '').trim() || "Online • Secure User ⚡";
+            authVault[username] = { hash: pwdHash, name: displayName };
+            localStorage.setItem('aura_sec_auth_vault', JSON.stringify(authVault));
+
+            const newUser = { username, name: displayName, bio, color: "linear-gradient(135deg, #1D8CF8, #00D4FF)", photo: "", isPlus: false };
+            if (!allUsers.some(u => u.username === username)) allUsers.push(newUser);
+            if (!userFriendsMap[username]) userFriendsMap[username] = [];
+            localStorage.setItem('aura_sec_users', JSON.stringify(allUsers));
+            localStorage.setItem('aura_sec_friends_map', JSON.stringify(userFriendsMap));
+            currentUser = newUser;
+        }
+
+        document.getElementById('authUsername').value = "";
+        document.getElementById('authPassword').value = "";
+        sessionStorage.setItem('aura_sec_session_user', JSON.stringify(currentUser));
         syncUserToFirebase(currentUser);
         if (window.setFirebaseOnlinePresence) window.setFirebaseOnlinePresence(currentUser.username);
-        showToast(`🔥 Switched to ${currentUser.name}!`);
+        showToast(`🔒 Securely signed in as @${currentUser.username}`);
         bootApp();
     }
 
     function signOutUser() {
         stopLiveCamera(); clearTimeout(idleHideTimer);
         if (currentUser && window.fbRealtime) window.fbRealtime.set(window.fbRealtime.ref(window.fbRealtime.db, `aura_presence/${currentUser.username}`), { online: false, lastSeen: Date.now() }).catch(() => {});
-        currentUser = null; sessionStorage.removeItem('aura_fb3_session_user'); localStorage.removeItem('aura_fb3_current');
-        toggleAuthMode('login'); navigateTo('authPage');
+        currentUser = null;
+        sessionStorage.removeItem('aura_sec_session_user');
+        toggleAuthMode('login');
+        navigateTo('authPage');
     }
 
     function navigateTo(pageId) {
@@ -900,13 +948,19 @@
         navigateTo('chatsListPage');
     }
 
+    // Show ONLY AURA AI + explicitly added friends (prevents exposing full user list)
     function renderChatsList() {
         const container = document.getElementById('friendsChatList');
         const q = (document.getElementById('chatsFilterInput')?.value || '').trim().toLowerCase();
         container.innerHTML = "";
+
         const aiBot = allUsers.find(u => u.username === 'aura_ai') || AURA_AI_USER;
-        const realHumans = allUsers.filter(u => u.username !== currentUser.username && !u.isBot);
-        const list = [aiBot, ...realHumans].filter(u => !q || u.name.toLowerCase().includes(q) || u.username.toLowerCase().includes(q));
+        const addedUsernames = getMyFriendsList();
+        const addedFriends = addedUsernames
+            .map(uname => allUsers.find(u => u.username === uname))
+            .filter(u => u && !u.isBot && u.username !== currentUser.username);
+
+        const list = [aiBot, ...addedFriends].filter(u => !q || u.name.toLowerCase().includes(q) || u.username.toLowerCase().includes(q));
 
         list.forEach(friend => {
             const roomKey = getRoomKey(currentUser.username, friend.username);
@@ -929,20 +983,50 @@
             item.innerHTML = `<div class="user-left"><div class="avatar-ring" style="background:${friend.color}">${renderAvatarHTML(friend)}</div><div class="user-meta"><h4>${escapeHTML(friend.name)} <span style="font-size:11px; color:var(--electric-cyan);">@${escapeHTML(friend.username)}</span></h4><p style="color:${friend.isBot ? '#00D4FF' : (hasUnreadFromFriend ? '#FF5E7E' : (lastItem && lastItem.sender === currentUser.username && lastItem.seen ? '#00E676' : 'var(--text-dim)'))}; font-weight:${hasUnreadFromFriend || friend.isBot ? '700' : '500'};">${escapeHTML(statusSubtitle)}</p></div></div><span class="streak-badge">${friend.isBot ? 'AI ⚡' : '🔥 ' + getStreakCount(currentUser.username, friend.username)}</span>`;
             container.appendChild(item);
         });
+
+        if (addedFriends.length === 0) {
+            const hint = document.createElement('div');
+            hint.style.cssText = "text-align:center; padding:18px 12px; color:var(--text-dim); font-size:12px;";
+            hint.innerHTML = `🔒 Private Chat List: किसी दोस्त से चैट करने के लिए <b>Find</b> से उनका exact <b>@username</b> जोड़ें।`;
+            container.appendChild(hint);
+        }
+    }
+
+    function renderSearchResults() {
+        const q = (document.getElementById('userSearchInput').value || '').trim().toLowerCase().replace(/^@/, '');
+        const container = document.getElementById('searchResultsList');
+        container.innerHTML = "";
+        if (!q) {
+            container.innerHTML = `<p style="text-align:center; color:var(--text-dim); font-size:12.5px; margin-top:24px;">🔒 Security Mode: सभी यूज़र्स की सूची छिपी हुई है। किसी दोस्त को जोड़ने के लिए उनका <b>@username</b> टाइप करें।</p>`;
+            return;
+        }
+        const matched = allUsers.filter(u => u.username !== currentUser.username && !u.isBot && u.username.toLowerCase() === q);
+        if (matched.length === 0) {
+            container.innerHTML = `<p style="text-align:center; color:var(--text-dim); font-size:12.5px; margin-top:20px;">No exact user found for "@${escapeHTML(q)}"</p>`;
+            return;
+        }
+        matched.forEach(u => {
+            const isAdded = getMyFriendsList().includes(u.username);
+            const d = document.createElement('div');
+            d.className = 'user-card';
+            d.innerHTML = `<div class="user-left" onclick="addAndOpenFriend('${u.username}')"><div class="avatar-ring" style="background:${u.color}">${renderAvatarHTML(u)}</div><div class="user-meta"><h4>${escapeHTML(u.name)} <span style="font-size:11px; color:var(--electric-cyan);">@${escapeHTML(u.username)}</span></h4><p>${escapeHTML(u.bio)}</p></div></div><button class="add-btn ${isAdded ? 'added' : ''}" onclick="addAndOpenFriend('${u.username}')">${isAdded ? 'Chat →' : '+ Add'}</button>`;
+            container.appendChild(d);
+        });
+    }
+
+    function addAndOpenFriend(uname) {
+        if (!userFriendsMap[currentUser.username]) userFriendsMap[currentUser.username] = [];
+        if (!userFriendsMap[currentUser.username].includes(uname)) {
+            userFriendsMap[currentUser.username].push(uname);
+            localStorage.setItem('aura_sec_friends_map', JSON.stringify(userFriendsMap));
+        }
+        openChatWith(uname);
     }
 
     function applySavedCustomCharacter() {
         const frame = document.getElementById('customMetaAvatarFrame'), imgEl = document.getElementById('customMetaCharImg'), vidEl = document.getElementById('customMetaCharVid'), svgEl = document.getElementById('defaultRealisticSvg');
-        if (savedCustomCharImg) {
-            frame.style.display = 'block';
-            imgEl.src = savedCustomCharImg;
-            imgEl.style.display = 'block';
-            vidEl.style.display = 'none';
-            svgEl.style.display = 'none';
-        } else {
-            frame.style.display = 'none';
-            svgEl.style.display = 'block';
-        }
+        if (savedCustomCharImg) { frame.style.display = 'block'; imgEl.src = savedCustomCharImg; imgEl.style.display = 'block'; vidEl.style.display = 'none'; svgEl.style.display = 'none'; }
+        else { frame.style.display = 'none'; svgEl.style.display = 'block'; }
     }
 
     function handleCustomCharacterUpload(e) {
@@ -951,18 +1035,7 @@
         if (file.type.startsWith('video/')) { frame.style.display = 'block'; vidEl.src = URL.createObjectURL(file); vidEl.style.display = 'block'; imgEl.style.display = 'none'; svgEl.style.display = 'none'; if (activeChatPartner) triggerViewerSeenPopout(activeChatPartner); }
         else {
             const reader = new FileReader();
-            reader.onload = (ev) => {
-                const img = new Image();
-                img.onload = () => {
-                    const c = document.createElement('canvas'); c.width = 240; c.height = 260;
-                    c.getContext('2d').drawImage(img, 0, 0, 240, 260);
-                    savedCustomCharImg = c.toDataURL('image/jpeg', 0.85);
-                    localStorage.setItem('aura_fb3_custom_char_img', savedCustomCharImg);
-                    applySavedCustomCharacter();
-                    if (activeChatPartner) triggerViewerSeenPopout(activeChatPartner);
-                };
-                img.src = ev.target.result;
-            };
+            reader.onload = (ev) => { const img = new Image(); img.onload = () => { const c = document.createElement('canvas'); c.width = 240; c.height = 260; c.getContext('2d').drawImage(img, 0, 0, 240, 260); savedCustomCharImg = c.toDataURL('image/jpeg', 0.85); localStorage.setItem('aura_sec_custom_char_img', savedCustomCharImg); applySavedCustomCharacter(); if (activeChatPartner) triggerViewerSeenPopout(activeChatPartner); }; img.src = ev.target.result; };
             reader.readAsDataURL(file);
         }
     }
@@ -999,7 +1072,7 @@
     function setReplyTarget(m) { replyingToMsg = { id: m.id, sender: m.sender, text: m.text || "📷 Photo Snap" }; document.getElementById('replyPreviewText').innerText = replyingToMsg.text; document.getElementById('replyingToBanner').style.display = 'flex'; document.getElementById('msgInput').focus(); }
     function cancelReplyTarget() { replyingToMsg = null; document.getElementById('replyingToBanner').style.display = 'none'; }
     function toggleInChatSearch() { const b = document.getElementById('inChatSearchBar'); const open = b.style.display === 'block'; b.style.display = open ? 'none' : 'block'; if (open) { document.getElementById('inChatSearchInput').value = ''; renderRoomMessages(); } }
-    function configureCustomAiKey() { const k = prompt("Optional OpenRouter API Key:", customOpenRouterKey); if (k !== null) { customOpenRouterKey = k.trim(); localStorage.setItem('aura_fb3_openrouter_key', customOpenRouterKey); } }
+    function configureCustomAiKey() { const k = prompt("Optional OpenRouter API Key:", customOpenRouterKey); if (k !== null) { customOpenRouterKey = k.trim(); localStorage.setItem('aura_sec_openrouter_key', customOpenRouterKey); } }
     function sendQuickPrompt(p) { document.getElementById('msgInput').value = p; sendChatMsg(); }
 
     async function generateSmartAuraAiAnswer(q) {
@@ -1008,8 +1081,8 @@
         if (mathClean.length >= 3 && /[0-9]/.test(mathClean) && /[+\-*/%]/.test(mathClean)) {
             try { const calc = Function(`"use strict"; return (${mathClean})`)(); if (typeof calc === 'number' && isFinite(calc)) return `🧮 गणना: ${mathClean} = **${calc}**`; } catch (e) {}
         }
-        if (['aura', 'app', 'featur', 'kaise', 'detail', 'kya', 'firebas', 'firebase'].some(w => lower.includes(w))) {
-            return `⚡ **AURA Pro v2 की पूरी डिटेल:**<br>1️⃣ **Firebase Real-Time 2-User Chat:** दो फोन या टैब से लाइव चैट, Online/Last Seen और Typing।<br>2️⃣ **Viewer Seen Pop-Out 👁️:** मैसेज देखते ही देखने वाले का कैरेक्टर नीचे बार के ऊपर बाहर आता है।<br>3️⃣ **Reply, Reaction & Delete:** टैप से Reply, लॉन्ग-प्रेस से Reaction, डबल-टैप से Delete।<br>4️⃣ **9:16 Reels & 5s Stories:** शॉर्ट रील्स और 5 सेकंड में गायब होने वाली स्टोरीज़।`;
+        if (['aura', 'app', 'secur', 'featur', 'kaise', 'detail', 'kya', 'firebas', 'firebase'].some(w => lower.includes(w))) {
+            return `⚡ **AURA Pro (Secure + Firebase) की पूरी डिटेल:**<br>1️⃣ **Zero ID/Password Leak:** लॉगिन पर किसी दूसरे यूज़र की ID या पासवर्ड नहीं दिखता; पासवर्ड SHA-256 से सुरक्षित रहता है।<br>2️⃣ **Firebase Real-Time Chat:** \`Find\` से @username जोड़कर दो फोन/टैब पर लाइव चैट करें।<br>3️⃣ **Viewer Seen Pop-Out 👁️:** मैसेज देखते ही देखने वाले का कैरेक्टर नीचे बार के ऊपर बाहर आता है।<br>4️⃣ **Reels & 5s Stories:** 5 सेकंड में गायब होने वाली स्टोरीज़ और वर्टिकल रील्स पोस्ट करें।`;
         }
         if (['reel', 'vidio', 'video', 'upload'].some(w => lower.includes(w))) return `🎬 **Reels:** नीचे **🎬 Reels** टैब में जाकर **"+ Post Reel"** से वीडियो अपलोड करें।`;
         if (['stori', 'story', '5 sec', 'gayab'].some(w => lower.includes(w))) return `🔥 **5s Stories:** कैमरे से फोटो क्लिक करके **"🔥 Story (5s)"** दबाएं।`;
@@ -1030,7 +1103,7 @@
         if (!chatHistories[key]) chatHistories[key] = [];
         if (activeChatPartner.isBot && chatHistories[key].length === 0) {
             chatHistories[key].push({ id: 'ai_w_' + Date.now(), ts: Date.now(), sender: 'aura_ai', text: `नमस्ते ${currentUser.name.split(' ')[0]}! 👋 मैं **AURA AI** हूँ—मुझसे कोई भी सवाल पूछें या नीचे शॉर्टकट बटन दबाएं!`, time: formatTimeNow(), seen: true, locked: true });
-            localStorage.setItem('aura_fb3_chats', JSON.stringify(chatHistories));
+            localStorage.setItem('aura_sec_chats', JSON.stringify(chatHistories));
         } else if (!activeChatPartner.isBot) {
             let newlySeen = false;
             chatHistories[key].forEach(m => { if (m.sender === activeChatPartner.username && !m.seen) { m.seen = true; newlySeen = true; if (window.fbRealtime) window.fbRealtime.update(window.fbRealtime.ref(window.fbRealtime.db, `aura_chats/${key}/${m.id}`), { seen: true }).catch(() => {}); } });
@@ -1041,18 +1114,12 @@
             }
         }
         renderRoomMessages(); navigateTo('chatRoomPage');
-        if (activeChatPartner.isBot) {
-            setTimeout(() => triggerViewerSeenPopout(activeChatPartner, `24/7 Smart AI Online <span class="green-dot"></span>`, 'gta_boss'), 250);
-        } else {
-            const mySeen = seenReceiptsMap[`${currentUser.username}__${activeChatPartner.username}`];
-            if (mySeen) {
-                setTimeout(() => triggerViewerSeenPopout(activeChatPartner, `Opened & Seen • ${mySeen.seenAt} <span class="green-dot"></span>`, 'seen_popout'), 300);
-            }
-        }
+        if (activeChatPartner.isBot) setTimeout(() => triggerViewerSeenPopout(activeChatPartner, `24/7 Smart AI Online <span class="green-dot"></span>`, 'gta_boss'), 250);
+        else { const mySeen = seenReceiptsMap[`${currentUser.username}__${activeChatPartner.username}`]; if (mySeen) setTimeout(() => triggerViewerSeenPopout(activeChatPartner, `Opened & Seen • ${mySeen.seenAt} <span class="green-dot"></span>`, 'seen_popout'), 300); }
     }
 
     function closeChatRoom() { clearTimeout(idleHideTimer); cancelReplyTarget(); setSnapCharacterState('hidden'); activeChatPartner = null; navigateTo('chatsListPage'); }
-    function clearCurrentChat() { if (!activeChatPartner) return; const k = getRoomKey(currentUser.username, activeChatPartner.username); chatHistories[k] = []; localStorage.setItem('aura_fb3_chats', JSON.stringify(chatHistories)); if (window.fbRealtime && !activeChatPartner.isBot) window.fbRealtime.set(window.fbRealtime.ref(window.fbRealtime.db, `aura_chats/${k}`), null).catch(() => {}); renderRoomMessages(); setSnapCharacterState('hidden'); }
+    function clearCurrentChat() { if (!activeChatPartner) return; const k = getRoomKey(currentUser.username, activeChatPartner.username); chatHistories[k] = []; localStorage.setItem('aura_sec_chats', JSON.stringify(chatHistories)); if (window.fbRealtime && !activeChatPartner.isBot) window.fbRealtime.set(window.fbRealtime.ref(window.fbRealtime.db, `aura_chats/${k}`), null).catch(() => {}); renderRoomMessages(); setSnapCharacterState('hidden'); }
 
     function renderRoomMessages() {
         const stream = document.getElementById('chatStream'); stream.innerHTML = "";
@@ -1066,7 +1133,7 @@
     }
 
     function insertEmoji() { const e = ["🔥", "🤖", "🎬", "⚡", "👑", "😎"]; document.getElementById('msgInput').value += e[Math.floor(Math.random() * e.length)]; handleUserTypingControl(); }
-    function sendQuickVoiceNote() { if (!activeChatPartner) return; const key = getRoomKey(currentUser.username, activeChatPartner.username); if (!chatHistories[key]) chatHistories[key] = []; const vId = 'v_' + Date.now(); const obj = { id: vId, ts: Date.now(), sender: currentUser.username, text: `🎙️ Voice Note (0:04)`, isVoice: true, time: formatTimeNow(), seen: !!activeChatPartner.isBot, locked: true }; chatHistories[key].push(obj); incrementStreak(currentUser.username, activeChatPartner.username); localStorage.setItem('aura_fb3_chats', JSON.stringify(chatHistories)); if (window.fbRealtime && !activeChatPartner.isBot) window.fbRealtime.set(window.fbRealtime.ref(window.fbRealtime.db, `aura_chats/${key}/${vId}`), obj).catch(() => {}); renderRoomMessages(); }
+    function sendQuickVoiceNote() { if (!activeChatPartner) return; const key = getRoomKey(currentUser.username, activeChatPartner.username); if (!chatHistories[key]) chatHistories[key] = []; const vId = 'v_' + Date.now(); const obj = { id: vId, ts: Date.now(), sender: currentUser.username, text: `🎙️ Voice Note (0:04)`, isVoice: true, time: formatTimeNow(), seen: !!activeChatPartner.isBot, locked: true }; chatHistories[key].push(obj); incrementStreak(currentUser.username, activeChatPartner.username); localStorage.setItem('aura_sec_chats', JSON.stringify(chatHistories)); if (window.fbRealtime && !activeChatPartner.isBot) window.fbRealtime.set(window.fbRealtime.ref(window.fbRealtime.db, `aura_chats/${key}/${vId}`), obj).catch(() => {}); renderRoomMessages(); }
 
     async function sendChatMsg() {
         const input = document.getElementById('msgInput'), text = input.value.trim();
@@ -1076,12 +1143,12 @@
         if (!chatHistories[key]) chatHistories[key] = [];
         const isAi = !!activeChatPartner.isBot, msgId = 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
         const msgObj = { id: msgId, ts: Date.now(), sender: currentUser.username, text, replyTo: replyingToMsg ? replyingToMsg.text : "", reaction: "", deleted: false, time: formatTimeNow(), seen: isAi, locked: true };
-        cancelReplyTarget(); chatHistories[key].push(msgObj); localStorage.setItem('aura_fb3_chats', JSON.stringify(chatHistories)); incrementStreak(currentUser.username, activeChatPartner.username);
+        cancelReplyTarget(); chatHistories[key].push(msgObj); localStorage.setItem('aura_sec_chats', JSON.stringify(chatHistories)); incrementStreak(currentUser.username, activeChatPartner.username);
         if (!isAi) { document.getElementById('roomStreakBadge').innerText = `🔥 ${getStreakCount(currentUser.username, activeChatPartner.username)}`; if (window.fbRealtime) { window.fbRealtime.set(window.fbRealtime.ref(window.fbRealtime.db, `aura_chats/${key}/${msgId}`), msgObj).catch(() => {}); window.fbRealtime.set(window.fbRealtime.ref(window.fbRealtime.db, `aura_typing/${currentUser.username}__to__${activeChatPartner.username}`), 0).catch(() => {}); } }
         renderRoomMessages();
         if (isAi) {
             const ans = await generateSmartAuraAiAnswer(text);
-            setTimeout(() => { if (!activeChatPartner || activeChatPartner.username !== 'aura_ai') return; chatHistories[key].push({ id: 'ai_' + Date.now(), ts: Date.now(), sender: 'aura_ai', text: ans, time: formatTimeNow(), seen: true, locked: true }); localStorage.setItem('aura_fb3_chats', JSON.stringify(chatHistories)); renderRoomMessages(); triggerViewerSeenPopout(activeChatPartner, `Answered • Just now <span class="green-dot"></span>`, 'gta_boss'); }, 500);
+            setTimeout(() => { if (!activeChatPartner || activeChatPartner.username !== 'aura_ai') return; chatHistories[key].push({ id: 'ai_' + Date.now(), ts: Date.now(), sender: 'aura_ai', text: ans, time: formatTimeNow(), seen: true, locked: true }); localStorage.setItem('aura_sec_chats', JSON.stringify(chatHistories)); renderRoomMessages(); triggerViewerSeenPopout(activeChatPartner, `Answered • Just now <span class="green-dot"></span>`, 'gta_boss'); }, 500);
         }
     }
 
@@ -1094,8 +1161,8 @@
         const bodyHTML = escapeHTML(msgObj.text).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
         row.innerHTML = `<div class="chat-bubble">${replyHTML}<div style="${msgObj.deleted ? 'font-style:italic; opacity:0.65;' : ''}">${bodyHTML}</div><span class="inline-time">${msgObj.time || ''} ${ticks}</span>${reactionHTML}</div>`;
         const b = row.querySelector('.chat-bubble'); let lastTap = 0;
-        b.onclick = () => { if (msgObj.deleted) return; const n = Date.now(); if (n - lastTap < 300 && msgObj.sender === currentUser.username) { msgObj.deleted = true; msgObj.text = "🚫 This message was deleted"; localStorage.setItem('aura_fb3_chats', JSON.stringify(chatHistories)); if (window.fbRealtime && activeChatPartner && !activeChatPartner.isBot) window.fbRealtime.update(window.fbRealtime.ref(window.fbRealtime.db, `aura_chats/${getRoomKey(currentUser.username, activeChatPartner.username)}/${msgObj.id}`), { deleted: true, text: msgObj.text }).catch(() => {}); renderRoomMessages(); } else setReplyTarget(msgObj); lastTap = n; };
-        b.oncontextmenu = (e) => { e.preventDefault(); if (!msgObj.deleted) { const em = ["", "❤️", "🔥", "😂", "👍"]; msgObj.reaction = em[(em.indexOf(msgObj.reaction || "") + 1) % em.length]; localStorage.setItem('aura_fb3_chats', JSON.stringify(chatHistories)); if (window.fbRealtime && activeChatPartner && !activeChatPartner.isBot) window.fbRealtime.update(window.fbRealtime.ref(window.fbRealtime.db, `aura_chats/${getRoomKey(currentUser.username, activeChatPartner.username)}/${msgObj.id}`), { reaction: msgObj.reaction }).catch(() => {}); renderRoomMessages(); } };
+        b.onclick = () => { if (msgObj.deleted) return; const n = Date.now(); if (n - lastTap < 300 && msgObj.sender === currentUser.username) { msgObj.deleted = true; msgObj.text = "🚫 This message was deleted"; localStorage.setItem('aura_sec_chats', JSON.stringify(chatHistories)); if (window.fbRealtime && activeChatPartner && !activeChatPartner.isBot) window.fbRealtime.update(window.fbRealtime.ref(window.fbRealtime.db, `aura_chats/${getRoomKey(currentUser.username, activeChatPartner.username)}/${msgObj.id}`), { deleted: true, text: msgObj.text }).catch(() => {}); renderRoomMessages(); } else setReplyTarget(msgObj); lastTap = n; };
+        b.oncontextmenu = (e) => { e.preventDefault(); if (!msgObj.deleted) { const em = ["", "❤️", "🔥", "😂", "👍"]; msgObj.reaction = em[(em.indexOf(msgObj.reaction || "") + 1) % em.length]; localStorage.setItem('aura_sec_chats', JSON.stringify(chatHistories)); if (window.fbRealtime && activeChatPartner && !activeChatPartner.isBot) window.fbRealtime.update(window.fbRealtime.ref(window.fbRealtime.db, `aura_chats/${getRoomKey(currentUser.username, activeChatPartner.username)}/${msgObj.id}`), { reaction: msgObj.reaction }).catch(() => {}); renderRoomMessages(); } };
         stream.appendChild(row); stream.scrollTop = stream.scrollHeight;
     }
 
@@ -1103,18 +1170,18 @@
         const stream = document.getElementById('chatStream'), row = document.createElement('div');
         row.className = `msg-row ${who}`;
         row.innerHTML = `<div class="snap-pill-msg ${snapObj.viewed ? 'viewed' : ''}"><span>📷</span><span>${snapObj.viewed ? 'Photo Snap Viewed' : 'Tap to View Live Photo Snap (5s)'}</span></div>`;
-        row.querySelector('.snap-pill-msg').onclick = function() { if (snapObj.viewed) return; snapObj.viewed = true; snapObj.seen = true; localStorage.setItem('aura_fb3_chats', JSON.stringify(chatHistories)); if (window.fbRealtime && activeChatPartner) window.fbRealtime.update(window.fbRealtime.ref(window.fbRealtime.db, `aura_chats/${getRoomKey(currentUser.username, activeChatPartner.username)}/${snapObj.id}`), { viewed: true, seen: true }).catch(() => {}); this.classList.add('viewed'); openFullscreenSnapOrStory(snapObj, false); };
+        row.querySelector('.snap-pill-msg').onclick = function() { if (snapObj.viewed) return; snapObj.viewed = true; snapObj.seen = true; localStorage.setItem('aura_sec_chats', JSON.stringify(chatHistories)); if (window.fbRealtime && activeChatPartner) window.fbRealtime.update(window.fbRealtime.ref(window.fbRealtime.db, `aura_chats/${getRoomKey(currentUser.username, activeChatPartner.username)}/${snapObj.id}`), { viewed: true, seen: true }).catch(() => {}); this.classList.add('viewed'); openFullscreenSnapOrStory(snapObj, false); };
         stream.appendChild(row); stream.scrollTop = stream.scrollHeight;
     }
 
     function renderReelsFeed() { const f = document.getElementById('reelsSnapFeed'); f.innerHTML = ""; reelsList.forEach(r => { const d = document.createElement('div'); d.className = 'reel-slide'; d.innerHTML = `<div class="reel-gradient-fallback" style="background:${r.bgGradient || '#070B17'}"><div class="reel-pulse-ring">${r.icon || '🎬'}</div><h3>@${escapeHTML(r.username)}</h3><p style="margin-top:6px; font-size:13px;">${escapeHTML(r.caption)}</p></div><div class="reel-actions-rail"><button class="reel-action-btn" onclick="toggleReelLike('${r.id}')"><div class="reel-action-circle">${r.likedByMe ? '❤️' : '🤍'}</div><span class="reel-action-label">${r.likes}</span></button><button class="reel-action-btn" onclick="openReelComments('${r.id}')"><div class="reel-action-circle">💬</div><span class="reel-action-label">${r.comments.length}</span></button></div><div class="reel-bottom-meta"><strong>${escapeHTML(r.name)}</strong><div class="reel-caption-text">${escapeHTML(r.caption)}</div><div class="reel-audio-tag">🎵 ${escapeHTML(r.audio)}</div></div>`; f.appendChild(d); }); }
-    function toggleReelLike(id) { const r = reelsList.find(x => x.id === id); if (r) { r.likedByMe = !r.likedByMe; r.likes += r.likedByMe ? 1 : -1; renderReelsFeed(); } }
+    function toggleReelLike(id) { const r = reelsList.find(x => x.id === id); if (r) { r.likedByMe = !r.likedByMe; r.likes += r.likedByMe ? 1 : -1; localStorage.setItem('aura_sec_reels', JSON.stringify(reelsList.filter(x => !x.isTempBlob))); renderReelsFeed(); } }
     function openReelUploadModal() { document.getElementById('reelUploadModal').style.display = 'flex'; }
     function closeReelUploadModal() { document.getElementById('reelUploadModal').style.display = 'none'; }
-    function publishVideoReel() { reelsList.unshift({ id: 'r_' + Date.now(), username: currentUser.username, name: currentUser.name, color: currentUser.color, caption: document.getElementById('reelCaptionInput').value.trim() || "New Reel ⚡", audio: document.getElementById('reelAudioInput').value.trim() || "Aura Beats", bgGradient: "linear-gradient(160deg, #0B1021, #1D8CF8)", icon: "🎬", likes: 1, likedByMe: true, comments: [] }); closeReelUploadModal(); renderReelsFeed(); showToast("🎬 Reel Posted!"); }
+    function publishVideoReel() { reelsList.unshift({ id: 'r_' + Date.now(), username: currentUser.username, name: currentUser.name, color: currentUser.color, caption: document.getElementById('reelCaptionInput').value.trim() || "New Reel ⚡", audio: document.getElementById('reelAudioInput').value.trim() || "Aura Beats", bgGradient: "linear-gradient(160deg, #0B1021, #1D8CF8)", icon: "🎬", likes: 1, likedByMe: true, comments: [] }); localStorage.setItem('aura_sec_reels', JSON.stringify(reelsList.filter(x => !x.isTempBlob))); closeReelUploadModal(); renderReelsFeed(); showToast("🎬 Reel Posted!"); }
     function openReelComments(id) { activeReelForComment = id; const r = reelsList.find(x => x.id === id); document.getElementById('reelCommentsList').innerHTML = (r.comments || []).map(c => `<div style="background:rgba(255,255,255,0.05); padding:8px; border-radius:10px; font-size:12px;"><b>@${escapeHTML(c.user)}:</b> ${escapeHTML(c.text)}</div>`).join('') || `<p style="text-align:center; color:var(--text-dim); font-size:12px;">No comments yet.</p>`; document.getElementById('reelCommentsDrawer').style.display = 'flex'; }
     function closeReelComments() { document.getElementById('reelCommentsDrawer').style.display = 'none'; }
-    function submitReelComment() { const i = document.getElementById('reelCommentInput'), t = i.value.trim(); if (!t || !activeReelForComment) return; const r = reelsList.find(x => x.id === activeReelForComment); r.comments.push({ user: currentUser.username, text: t }); i.value = ""; openReelComments(activeReelForComment); renderReelsFeed(); }
+    function submitReelComment() { const i = document.getElementById('reelCommentInput'), t = i.value.trim(); if (!t || !activeReelForComment) return; const r = reelsList.find(x => x.id === activeReelForComment); r.comments.push({ user: currentUser.username, text: t }); localStorage.setItem('aura_sec_reels', JSON.stringify(reelsList.filter(x => !x.isTempBlob))); i.value = ""; openReelComments(activeReelForComment); renderReelsFeed(); }
 
     async function startLiveCamera() { resetLiveCamera(); try { activeCameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: cameraFacingMode }, audio: false }); document.getElementById('liveVideo').srcObject = activeCameraStream; } catch (e) {} }
     function stopLiveCamera() { if (activeCameraStream) { activeCameraStream.getTracks().forEach(t => t.stop()); activeCameraStream = null; } }
@@ -1122,20 +1189,29 @@
     function setCameraFilter(f, el) { currentCameraFilter = f; document.getElementById('liveVideo').style.filter = f; document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active')); if (el) el.classList.add('active'); }
     function captureAuraSnap() { const v = document.getElementById('liveVideo'), c = document.getElementById('snapCanvas'), p = document.getElementById('capturedPhotoPreview'); c.width = v.videoWidth || 450; c.height = v.videoHeight || 720; const x = c.getContext('2d'); x.filter = currentCameraFilter; if (v.videoWidth === 0) { x.fillStyle = '#1D8CF8'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#fff'; x.font = 'bold 24px sans-serif'; x.fillText('⚡ AURA SNAP', 120, 320); } else x.drawImage(v, 0, 0, c.width, c.height); capturedSnapDataURL = c.toDataURL('image/jpeg', 0.6); p.src = capturedSnapDataURL; v.style.display = 'none'; p.style.display = 'block'; document.getElementById('filterStrip').style.display = 'none'; document.getElementById('camCaptureBar').style.display = 'none'; document.getElementById('snapEditorOverlay').style.display = 'flex'; }
     function resetLiveCamera() { document.getElementById('liveVideo').style.display = 'block'; document.getElementById('capturedPhotoPreview').style.display = 'none'; document.getElementById('filterStrip').style.display = 'flex'; document.getElementById('camCaptureBar').style.display = 'flex'; document.getElementById('snapEditorOverlay').style.display = 'none'; capturedSnapDataURL = null; }
-    function publishSnapAsReel() { if (!capturedSnapDataURL) return; reelsList.unshift({ id: 'r_' + Date.now(), username: currentUser.username, name: currentUser.name, color: currentUser.color, caption: document.getElementById('snapCaptionInput').value.trim() || "Snap Reel 📸", audio: "Aura Sound ⚡", bgGradient: "", imageUrl: capturedSnapDataURL, likes: 1, likedByMe: true, comments: [] }); navigateTo('reelsPage'); }
-    function publishToStories() { if (!capturedSnapDataURL) return; const id = 's_' + Date.now(); const obj = { id, ts: Date.now(), username: currentUser.username, name: currentUser.name, color: currentUser.color, imgData: capturedSnapDataURL, caption: document.getElementById('snapCaptionInput').value.trim(), time: formatTimeNow() }; publicStories.unshift(obj); localStorage.setItem('aura_fb3_stories', JSON.stringify(publicStories)); if (window.fbRealtime) window.fbRealtime.set(window.fbRealtime.ref(window.fbRealtime.db, `aura_stories/${id}`), obj).catch(() => {}); navigateTo('storiesPage'); }
-    function sendCapturedSnapToFirstFriend() { if (!capturedSnapDataURL) return; const target = activeChatPartner ? activeChatPartner.username : (currentUser.friends[0] || "rohit_kumar"); const key = getRoomKey(currentUser.username, target); if (!chatHistories[key]) chatHistories[key] = []; const id = 'sn_' + Date.now(); const obj = { id, ts: Date.now(), sender: currentUser.username, isSnap: true, imgData: capturedSnapDataURL, viewed: false, seen: false }; chatHistories[key].push(obj); if (window.fbRealtime) window.fbRealtime.set(window.fbRealtime.ref(window.fbRealtime.db, `aura_chats/${key}/${id}`), obj).catch(() => {}); openChatWith(target); }
+    function publishSnapAsReel() { if (!capturedSnapDataURL) return; reelsList.unshift({ id: 'r_' + Date.now(), username: currentUser.username, name: currentUser.name, color: currentUser.color, caption: document.getElementById('snapCaptionInput').value.trim() || "Snap Reel 📸", audio: "Aura Sound ⚡", bgGradient: "", imageUrl: capturedSnapDataURL, likes: 1, likedByMe: true, comments: [] }); localStorage.setItem('aura_sec_reels', JSON.stringify(reelsList.filter(x => !x.isTempBlob))); navigateTo('reelsPage'); }
+    function publishToStories() { if (!capturedSnapDataURL) return; const id = 's_' + Date.now(); const obj = { id, ts: Date.now(), username: currentUser.username, name: currentUser.name, color: currentUser.color, imgData: capturedSnapDataURL, caption: document.getElementById('snapCaptionInput').value.trim(), time: formatTimeNow() }; publicStories.unshift(obj); localStorage.setItem('aura_sec_stories', JSON.stringify(publicStories)); if (window.fbRealtime) window.fbRealtime.set(window.fbRealtime.ref(window.fbRealtime.db, `aura_stories/${id}`), obj).catch(() => {}); navigateTo('storiesPage'); }
+    function sendCapturedSnapToFirstFriend() { if (!capturedSnapDataURL) return; const target = activeChatPartner ? activeChatPartner.username : (getMyFriendsList()[0] || "aura_ai"); const key = getRoomKey(currentUser.username, target); if (!chatHistories[key]) chatHistories[key] = []; const id = 'sn_' + Date.now(); const obj = { id, ts: Date.now(), sender: currentUser.username, isSnap: true, imgData: capturedSnapDataURL, viewed: false, seen: target === 'aura_ai' }; chatHistories[key].push(obj); localStorage.setItem('aura_sec_chats', JSON.stringify(chatHistories)); if (window.fbRealtime && target !== 'aura_ai') window.fbRealtime.set(window.fbRealtime.ref(window.fbRealtime.db, `aura_chats/${key}/${id}`), obj).catch(() => {}); openChatWith(target); }
 
     function renderStoriesFeed() { const c = document.getElementById('storiesFeedList'); c.innerHTML = publicStories.length ? "" : `<p style="text-align:center; color:var(--text-dim); margin-top:40px;">अभी कोई Live Story नहीं है!</p>`; publicStories.forEach(s => { const d = document.createElement('div'); d.className = 'story-item-card'; d.onclick = () => openFullscreenSnapOrStory(s, true); d.innerHTML = `<div class="user-left"><div class="avatar-ring" style="background:${s.color}">${escapeHTML(s.name.charAt(0).toUpperCase())}</div><div class="user-meta"><h4>${escapeHTML(s.name)}</h4><p style="color:var(--online-green);">🔥 Tap to view • 5s Auto-Delete</p></div></div><span>▶️</span>`; c.appendChild(d); }); }
-    function openFullscreenSnapOrStory(item, isPub) { clearTimeout(snapViewTimeout); clearInterval(snapCountdownInterval); const o = document.getElementById('snapOverlay'), b = document.getElementById('snapProgressBar'), t = document.getElementById('snapTimerCount'); document.getElementById('snapStage').innerHTML = `<img src="${item.imgData}" style="max-width:100%; max-height:74vh; border-radius:20px;">${item.caption ? `<div class="snap-caption-banner">${escapeHTML(item.caption)}</div>` : ''}`; o.style.display = 'flex'; b.style.transition = 'none'; b.style.width = '100%'; let left = 5; t.innerText = left; setTimeout(() => { b.style.transition = 'width 5s linear'; b.style.width = '0%'; }, 50); snapCountdownInterval = setInterval(() => { left--; if (left >= 0) t.innerText = left; }, 1000); snapViewTimeout = setTimeout(() => { if (isPub) { publicStories = publicStories.filter(x => x.id !== item.id); localStorage.setItem('aura_fb3_stories', JSON.stringify(publicStories)); if (window.fbRealtime) window.fbRealtime.set(window.fbRealtime.ref(window.fbRealtime.db, `aura_stories/${item.id}`), null).catch(() => {}); renderStoriesFeed(); } closeSnapViewer(); }, 5050); }
+    function openFullscreenSnapOrStory(item, isPub) { clearTimeout(snapViewTimeout); clearInterval(snapCountdownInterval); const o = document.getElementById('snapOverlay'), b = document.getElementById('snapProgressBar'), t = document.getElementById('snapTimerCount'); document.getElementById('snapStage').innerHTML = `<img src="${item.imgData}" style="max-width:100%; max-height:74vh; border-radius:20px;">${item.caption ? `<div class="snap-caption-banner">${escapeHTML(item.caption)}</div>` : ''}`; o.style.display = 'flex'; b.style.transition = 'none'; b.style.width = '100%'; let left = 5; t.innerText = left; setTimeout(() => { b.style.transition = 'width 5s linear'; b.style.width = '0%'; }, 50); snapCountdownInterval = setInterval(() => { left--; if (left >= 0) t.innerText = left; }, 1000); snapViewTimeout = setTimeout(() => { if (isPub) { publicStories = publicStories.filter(x => x.id !== item.id); localStorage.setItem('aura_sec_stories', JSON.stringify(publicStories)); if (window.fbRealtime) window.fbRealtime.set(window.fbRealtime.ref(window.fbRealtime.db, `aura_stories/${item.id}`), null).catch(() => {}); renderStoriesFeed(); } closeSnapViewer(); }, 5050); }
     function closeSnapViewer() { clearTimeout(snapViewTimeout); clearInterval(snapCountdownInterval); document.getElementById('snapOverlay').style.display = 'none'; }
 
-    function renderSearchResults() { const q = (document.getElementById('userSearchInput').value || '').trim().toLowerCase(), c = document.getElementById('searchResultsList'); c.innerHTML = ""; const others = allUsers.filter(u => u.username !== currentUser.username && (!q || u.name.toLowerCase().includes(q) || u.username.toLowerCase().includes(q))); document.getElementById('totalUsersBadge').innerText = `${others.length} Users`; others.forEach(u => { const d = document.createElement('div'); d.className = 'user-card'; d.innerHTML = `<div class="user-left" onclick="openChatWith('${u.username}')"><div class="avatar-ring" style="background:${u.color}">${renderAvatarHTML(u)}</div><div class="user-meta"><h4>${escapeHTML(u.name)} <span style="font-size:11px; color:var(--electric-cyan);">@${escapeHTML(u.username)}</span></h4><p>${escapeHTML(u.bio)}</p></div></div><button class="add-btn added">Chat →</button>`; c.appendChild(d); }); }
-
-    function renderProfilePage() { document.getElementById('profName').innerText = currentUser.name; document.getElementById('profUsername').innerText = `@${currentUser.username}`; document.getElementById('profBio').innerText = currentUser.bio; document.getElementById('editNameInput').value = currentUser.name; document.getElementById('editBioInput').value = currentUser.bio; document.getElementById('statFriends').innerText = allUsers.length - 1; document.getElementById('statReels').innerText = `${reelsList.filter(r => r.username === currentUser.username).length} 🎬`; }
-    function toggleAuraPlus() { currentUser.isPlus = !currentUser.isPlus; sessionStorage.setItem('aura_fb3_session_user', JSON.stringify(currentUser)); syncUserToFirebase(currentUser); renderProfilePage(); showToast(currentUser.isPlus ? "👑 AURA+ Activated!" : "Free Plan"); }
-    function updateProfileDetails() { currentUser.name = document.getElementById('editNameInput').value.trim() || currentUser.name; currentUser.bio = document.getElementById('editBioInput').value.trim() || currentUser.bio; sessionStorage.setItem('aura_fb3_session_user', JSON.stringify(currentUser)); syncUserToFirebase(currentUser); renderProfilePage(); showToast("Profile Saved!"); }
-    function handleProfilePhotoUpload(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = (ev) => { currentUser.photo = ev.target.result; sessionStorage.setItem('aura_fb3_session_user', JSON.stringify(currentUser)); renderProfilePage(); }; r.readAsDataURL(f); }
+    function renderProfilePage() {
+        document.getElementById('profName').innerText = currentUser.name;
+        document.getElementById('profUsername').innerText = `@${currentUser.username}`;
+        document.getElementById('profBio').innerText = currentUser.bio;
+        document.getElementById('editNameInput').value = currentUser.name;
+        document.getElementById('editBioInput').value = currentUser.bio;
+        const friendsArr = getMyFriendsList();
+        document.getElementById('statFriends').innerText = friendsArr.length;
+        let tot = 0; friendsArr.forEach(f => { tot += getStreakCount(currentUser.username, f); });
+        document.getElementById('statTotalStreaks').innerText = `${tot} 🔥`;
+        document.getElementById('statReels').innerText = `${reelsList.filter(r => r.username === currentUser.username).length} 🎬`;
+    }
+    function toggleAuraPlus() { currentUser.isPlus = !currentUser.isPlus; sessionStorage.setItem('aura_sec_session_user', JSON.stringify(currentUser)); syncUserToFirebase(currentUser); renderProfilePage(); showToast(currentUser.isPlus ? "👑 AURA+ Activated!" : "Free Plan"); }
+    function updateProfileDetails() { currentUser.name = document.getElementById('editNameInput').value.trim() || currentUser.name; currentUser.bio = document.getElementById('editBioInput').value.trim() || currentUser.bio; sessionStorage.setItem('aura_sec_session_user', JSON.stringify(currentUser)); syncUserToFirebase(currentUser); renderProfilePage(); showToast("Profile Saved!"); }
+    function handleProfilePhotoUpload(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = (ev) => { currentUser.photo = ev.target.result; sessionStorage.setItem('aura_sec_session_user', JSON.stringify(currentUser)); renderProfilePage(); }; r.readAsDataURL(f); }
 
     window.onload = bootApp;
 </script>
