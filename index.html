@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>AURA Pro v2 • Firebase Live Chat, Reels & Stories</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>AURA Pro v2 • Responsive Real-Time Chat & Account Switcher</title>
     <style>
         :root {
             --bg-navy: #0B1021;
@@ -25,20 +25,19 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        body {
+        html, body {
+            width: 100%;
+            height: 100%;
+            height: 100dvh;
             background-color: #03050B;
             color: var(--text-main);
-            display: flex;
-            justify-content: center;
-            height: 100vh;
-            height: 100dvh;
             overflow: hidden;
         }
 
+        /* Adapts smoothly to any phone screen width/height */
         .app-shell {
             width: 100%;
-            max-width: 450px;
-            height: 100vh;
+            height: 100%;
             height: 100dvh;
             background-color: var(--bg-navy);
             background-image: 
@@ -48,8 +47,6 @@
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            border: 1.5px solid var(--border-glow);
-            box-shadow: inset 0 0 25px rgba(29, 140, 248, 0.25), 0 0 30px rgba(0, 212, 255, 0.22);
         }
 
         #sparkleCanvas {
@@ -63,19 +60,22 @@
 
         .toast-banner {
             position: absolute;
-            top: 16px;
+            top: calc(12px + env(safe-area-inset-top));
             left: 50%;
-            transform: translateX(-50%) translateY(-80px);
+            transform: translateX(-50%) translateY(-90px);
             background: #0F172A;
             border: 1px solid var(--electric-cyan);
             color: #fff;
-            padding: 7px 15px;
+            padding: 7px 14px;
             border-radius: 20px;
             font-size: 12px;
             font-weight: 700;
             z-index: 200;
             transition: transform 0.3s ease;
             box-shadow: 0 0 18px rgba(0, 212, 255, 0.4);
+            max-width: 92vw;
+            overflow: hidden;
+            text-overflow: ellipsis;
             white-space: nowrap;
         }
         .toast-banner.show { transform: translateX(-50%) translateY(0); }
@@ -87,6 +87,7 @@
             width: 100%;
             position: relative;
             z-index: 5;
+            overflow: hidden;
         }
         .page.active {
             display: flex;
@@ -101,97 +102,97 @@
         }
         .auth-screen-wrap {
             flex: 1;
-            padding: 24px 20px 18px 20px;
+            padding: calc(18px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom)) 16px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             overflow-y: auto;
         }
-        .auth-hero-top { text-align: center; margin-top: 4px; margin-bottom: 14px; }
+        .auth-hero-top { text-align: center; margin-top: 2px; margin-bottom: 10px; }
         .auth-shield-icon {
-            width: 56px; height: 56px; margin: 0 auto 12px auto;
-            border-radius: 17px;
+            width: 52px; height: 52px; margin: 0 auto 10px auto;
+            border-radius: 16px;
             background: linear-gradient(145deg, #EEF2FF, #C7D2FE);
             box-shadow: 0 10px 24px rgba(30, 27, 75, 0.28);
             display: flex; align-items: center; justify-content: center;
         }
-        .auth-hero-top h1 { font-size: 26px; font-weight: 800; color: #FFFFFF; margin-bottom: 4px; }
-        .auth-hero-top p { font-size: 13px; color: rgba(255, 255, 255, 0.9); }
+        .auth-hero-top h1 { font-size: clamp(22px, 6vw, 28px); font-weight: 800; color: #FFFFFF; margin-bottom: 4px; }
+        .auth-hero-top p { font-size: 12.5px; color: rgba(255, 255, 255, 0.9); }
 
         .auth-white-card {
-            background: #FFFFFF; border-radius: 26px; padding: 20px 18px;
+            background: #FFFFFF; border-radius: 24px; padding: 16px 15px;
             box-shadow: 0 18px 40px rgba(24, 24, 66, 0.25);
-            color: #1E293B; display: flex; flex-direction: column; gap: 12px;
+            color: #1E293B; display: flex; flex-direction: column; gap: 10px;
+            width: 100%;
         }
-        .auth-field-label { display: block; font-size: 13px; font-weight: 700; color: #1E293B; margin-bottom: 5px; }
+        .auth-field-label { display: block; font-size: 12.5px; font-weight: 700; color: #1E293B; margin-bottom: 4px; }
         .auth-input-box {
-            display: flex; align-items: center; gap: 10px;
+            display: flex; align-items: center; gap: 8px;
             background: #F3F4F6; border: 1.5px solid #E5E7EB;
-            border-radius: 13px; padding: 10px 13px;
+            border-radius: 13px; padding: 10px 12px;
         }
         .auth-input-box:focus-within { border-color: #6366F1; background: #FFFFFF; }
-        .auth-input-box .left-ico { color: #8B93A7; font-size: 16px; display: flex; align-items: center; }
+        .auth-input-box .left-ico { color: #8B93A7; font-size: 15px; flex-shrink: 0; }
         .auth-input-box input {
             flex: 1; border: none; background: transparent; outline: none;
             font-size: 14px; color: #1E293B; font-weight: 500; min-width: 0;
         }
-        .eye-toggle-btn { background: transparent; border: none; color: #8B93A7; font-size: 16px; cursor: pointer; }
-        .forgot-link-row { display: flex; justify-content: flex-end; margin-top: -4px; }
-        .forgot-link-btn { background: transparent; border: none; color: #4F46E5; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+        .eye-toggle-btn { background: transparent; border: none; color: #8B93A7; font-size: 15px; cursor: pointer; flex-shrink: 0; }
+        .forgot-link-row { display: flex; justify-content: flex-end; }
+        .forgot-link-btn { background: transparent; border: none; color: #4F46E5; font-size: 12px; font-weight: 600; cursor: pointer; }
         .auth-login-gradient-btn {
-            width: 100%; padding: 13px; border: none; border-radius: 13px;
+            width: 100%; padding: 12px; border: none; border-radius: 13px;
             background: linear-gradient(90deg, #5643CC 0%, #5F7CE8 100%);
             color: #FFFFFF; font-size: 15px; font-weight: 700; cursor: pointer;
             box-shadow: 0 8px 20px rgba(86, 67, 204, 0.35);
         }
         .or-continue-divider { display: flex; align-items: center; gap: 10px; color: #9CA3AF; font-size: 12px; }
         .or-continue-divider::before, .or-continue-divider::after { content: ""; flex: 1; height: 1px; background: #E5E7EB; }
-        .social-row-btns { display: flex; gap: 12px; }
+        .social-row-btns { display: flex; gap: 10px; }
         .social-half-btn {
             flex: 1; background: #FFFFFF; border: 1.5px solid #E5E7EB;
-            border-radius: 13px; padding: 10px 12px;
-            display: flex; align-items: center; justify-content: center; gap: 8px;
-            font-size: 13.5px; font-weight: 700; color: #1E293B; cursor: pointer;
+            border-radius: 13px; padding: 9px 10px;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            font-size: 13px; font-weight: 700; color: #1E293B; cursor: pointer;
         }
-        .auth-bottom-signup { text-align: center; font-size: 13px; color: rgba(255, 255, 255, 0.92); margin-top: 12px; }
+        .auth-bottom-signup { text-align: center; font-size: 13px; color: rgba(255, 255, 255, 0.92); margin-top: 10px; }
         .auth-bottom-signup span { font-weight: 800; text-decoration: underline; cursor: pointer; color: #FFFFFF; }
         .error-msg { color: #E11D48; font-size: 12px; text-align: center; display: none; font-weight: 700; }
 
         .form-card {
             background: rgba(15, 22, 42, 0.85); border: 1px solid rgba(29, 140, 248, 0.35);
-            border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px;
+            border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 10px; width: 100%;
         }
-        .field-group label { display: block; font-size: 11px; color: var(--text-dim); margin-bottom: 5px; font-weight: 600; text-transform: uppercase; }
+        .field-group label { display: block; font-size: 11px; color: var(--text-dim); margin-bottom: 4px; font-weight: 600; text-transform: uppercase; }
         .glass-input {
             width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(29, 140, 248, 0.3);
-            border-radius: 14px; padding: 11px 14px; color: #fff; font-size: 14px; outline: none;
+            border-radius: 14px; padding: 10px 12px; color: #fff; font-size: 14px; outline: none;
         }
         .glass-input:focus { border-color: var(--electric-cyan); }
         .primary-btn {
             background: linear-gradient(135deg, #0D6EFD, #00B4FF); color: #fff; border: none;
-            padding: 12px; border-radius: 14px; font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 4px;
+            padding: 12px; border-radius: 14px; font-size: 14px; font-weight: 800; cursor: pointer; width: 100%;
         }
 
-        /* ================= HEADER & TOP SEARCH BAR & NAV ================= */
+        /* ================= FLEX LAYOUT: HEADER + BODY + NAV DOCK (NEVER OVERLAPS OR HIDES) ================= */
         .neon-header {
             background: rgba(11, 16, 33, 0.96);
             backdrop-filter: blur(14px);
-            padding: 10px 14px;
-            display: flex; align-items: center; justify-content: space-between;
+            padding: calc(10px + env(safe-area-inset-top)) 12px 10px 12px;
+            display: flex; align-items: center; justify-content: space-between; gap: 6px;
             border-bottom: 1.5px solid var(--border-glow);
-            border-radius: 0 0 22px 22px;
-            box-shadow: 0 4px 20px rgba(29, 140, 248, 0.22);
+            border-radius: 0 0 20px 20px;
             z-index: 30;
             flex-shrink: 0;
         }
-        .header-left { display: flex; align-items: center; gap: 9px; }
-        .header-actions { display: flex; align-items: center; gap: 5px; }
+        .header-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+        .header-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 
-        /* Always-Visible Top Search Bar inside Chats Tab */
         .chats-top-search-wrap {
-            padding: 10px 14px 4px 14px;
+            padding: 8px 12px 4px 12px;
             z-index: 25;
             flex-shrink: 0;
+            width: 100%;
         }
         .chats-top-search-input {
             width: 100%;
@@ -202,43 +203,38 @@
             color: #FFFFFF;
             font-size: 13.5px;
             outline: none;
-            box-shadow: 0 0 14px rgba(29, 140, 248, 0.22);
         }
-        .chats-top-search-input:focus {
-            border-color: var(--electric-cyan);
-        }
-        .chats-top-search-input::placeholder {
-            color: var(--text-dim);
-        }
+        .chats-top-search-input:focus { border-color: var(--electric-cyan); }
+        .chats-top-search-input::placeholder { color: var(--text-dim); }
 
         .icon-circle {
             background: rgba(255,255,255,0.07); border: 1px solid rgba(29, 140, 248, 0.3);
             color: #fff; width: 31px; height: 31px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center; font-size: 13.5px; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; font-size: 13.5px; cursor: pointer; flex-shrink: 0;
         }
 
         .avatar-ring {
-            width: 40px; height: 40px; border-radius: 50%;
-            border: 2px solid var(--electric-cyan); box-shadow: 0 0 12px rgba(0, 212, 255, 0.45);
+            width: 38px; height: 38px; border-radius: 50%;
+            border: 2px solid var(--electric-cyan);
             display: flex; align-items: center; justify-content: center;
-            font-weight: 800; font-size: 16px; color: #fff; overflow: hidden; flex-shrink: 0;
+            font-weight: 800; font-size: 15px; color: #fff; overflow: hidden; flex-shrink: 0;
         }
         .avatar-ring img { width: 100%; height: 100%; object-fit: cover; }
 
         .online-status-row { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; color: var(--online-green); }
-        .green-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--online-green); box-shadow: 0 0 8px var(--online-green); }
-        .gray-dot { width: 8px; height: 8px; border-radius: 50%; background: #64748B; }
+        .green-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--online-green); box-shadow: 0 0 8px var(--online-green); flex-shrink: 0; }
+        .gray-dot { width: 8px; height: 8px; border-radius: 50%; background: #64748B; flex-shrink: 0; }
 
         .pill-tag {
             background: rgba(29, 140, 248, 0.16); border: 1px solid var(--border-glow);
             color: var(--electric-cyan); font-size: 11px; font-weight: 700;
-            padding: 5px 10px; border-radius: 14px; cursor: pointer; white-space: nowrap;
+            padding: 5px 9px; border-radius: 14px; cursor: pointer; white-space: nowrap;
         }
 
         .live-sync-pill {
             background: rgba(0, 230, 118, 0.14); border: 1px solid rgba(0, 230, 118, 0.45);
             color: var(--online-green); font-size: 10px; font-weight: 800;
-            padding: 3px 8px; border-radius: 12px; display: inline-flex; align-items: center; gap: 4px;
+            padding: 3px 7px; border-radius: 12px; display: inline-flex; align-items: center; gap: 4px;
             white-space: nowrap;
         }
 
@@ -249,194 +245,160 @@
 
         .scroll-content {
             flex: 1;
+            min-height: 0;
             overflow-y: auto;
-            padding: 10px 14px 105px 14px;
+            padding: 10px 12px 16px 12px;
             display: flex;
             flex-direction: column;
             gap: 10px;
+            width: 100%;
         }
 
-        /* High z-index so Nav Dock NEVER hides under anything */
+        /* Flex child Nav Dock: always visible at bottom on every phone size */
         .nav-dock {
-            position: fixed;
-            bottom: 10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: calc(100% - 20px);
-            max-width: 430px;
+            flex-shrink: 0;
+            width: calc(100% - 16px);
+            margin: 0 8px calc(8px + env(safe-area-inset-bottom)) 8px;
             background: rgba(12, 18, 36, 0.98);
             backdrop-filter: blur(18px);
             border: 1.5px solid var(--border-glow);
-            border-radius: 28px;
-            padding: 6px;
+            border-radius: 26px;
+            padding: 5px 4px;
             display: flex;
             justify-content: space-around;
             z-index: 80;
-            box-shadow: 0 0 24px rgba(29, 140, 248, 0.38);
         }
         .nav-item {
             flex: 1; display: flex; flex-direction: column; align-items: center;
-            gap: 2px; padding: 6px 0; border-radius: 20px;
-            color: var(--text-dim); font-size: 10.5px; font-weight: 700; cursor: pointer;
+            gap: 2px; padding: 5px 2px; border-radius: 18px;
+            color: var(--text-dim); font-size: 10px; font-weight: 700; cursor: pointer; min-width: 0;
         }
-        .nav-item span.icon { font-size: 17px; }
+        .nav-item span.icon { font-size: 16px; }
         .nav-item.active {
             color: #fff; background: rgba(29, 140, 248, 0.3);
-            box-shadow: inset 0 0 10px rgba(0, 212, 255, 0.35);
         }
 
         /* ================= 9:16 VERTICAL REELS SECTION ================= */
         #reelsPage { background: #04060E; }
         .reels-top-bar {
-            position: absolute; top: 0; left: 0; right: 0; padding: 14px 16px;
+            position: absolute; top: calc(8px + env(safe-area-inset-top)); left: 12px; right: 12px;
             display: flex; justify-content: space-between; align-items: center; z-index: 25;
-            background: linear-gradient(to bottom, rgba(4, 6, 14, 0.85), transparent);
         }
-        .reels-snap-feed { flex: 1; height: 100%; overflow-y: scroll; scroll-snap-type: y mandatory; scrollbar-width: none; }
+        .reels-snap-feed { flex: 1; min-height: 0; width: 100%; overflow-y: scroll; scroll-snap-type: y mandatory; scrollbar-width: none; }
         .reels-snap-feed::-webkit-scrollbar { display: none; }
         .reel-slide {
             position: relative; width: 100%; height: 100%;
             scroll-snap-align: start; scroll-snap-stop: always;
             display: flex; align-items: center; justify-content: center; background: #070B17; overflow: hidden;
         }
-        .reel-video-player { width: 100%; height: 100%; object-fit: cover; }
-        .reel-gradient-fallback {
-            width: 100%; height: 100%; display: flex; flex-direction: column;
-            align-items: center; justify-content: center; text-align: center; padding: 30px;
-        }
-        .reel-pulse-ring {
-            width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--electric-cyan);
-            display: flex; align-items: center; justify-content: center; font-size: 46px; margin-bottom: 18px;
-        }
-        .reel-actions-rail {
-            position: absolute; right: 12px; bottom: 98px;
-            display: flex; flex-direction: column; align-items: center; gap: 16px; z-index: 20;
-        }
+        .reel-gradient-fallback { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+        .reel-pulse-ring { width: 104px; height: 104px; border-radius: 50%; border: 3px solid var(--electric-cyan); display: flex; align-items: center; justify-content: center; font-size: 44px; margin-bottom: 16px; }
+        .reel-actions-rail { position: absolute; right: 12px; bottom: 24px; display: flex; flex-direction: column; align-items: center; gap: 14px; z-index: 20; }
         .reel-action-btn { display: flex; flex-direction: column; align-items: center; gap: 3px; background: transparent; border: none; color: #fff; cursor: pointer; }
-        .reel-action-circle {
-            width: 44px; height: 44px; border-radius: 50%; background: rgba(11, 16, 33, 0.72);
-            border: 1.5px solid rgba(0, 212, 255, 0.4); display: flex; align-items: center; justify-content: center; font-size: 19px;
-        }
+        .reel-action-circle { width: 42px; height: 42px; border-radius: 50%; background: rgba(11, 16, 33, 0.75); border: 1.5px solid rgba(0, 212, 255, 0.4); display: flex; align-items: center; justify-content: center; font-size: 18px; }
         .reel-action-label { font-size: 11px; font-weight: 800; }
-        .reel-bottom-meta {
-            position: absolute; left: 14px; right: 72px; bottom: 92px; z-index: 20;
-            background: linear-gradient(to top, rgba(4, 6, 14, 0.85), transparent); padding: 10px; border-radius: 16px;
-        }
-        .reel-creator-row { display: flex; align-items: center; gap: 9px; margin-bottom: 7px; }
+        .reel-bottom-meta { position: absolute; left: 12px; right: 66px; bottom: 20px; z-index: 20; background: rgba(4, 6, 14, 0.72); padding: 10px; border-radius: 16px; }
         .reel-caption-text { font-size: 13px; line-height: 1.35; color: #F1F5F9; margin-bottom: 6px; }
-        .reel-audio-tag {
-            display: inline-flex; align-items: center; gap: 6px; background: rgba(29, 140, 248, 0.22);
-            border: 1px solid rgba(0, 212, 255, 0.35); padding: 4px 10px; border-radius: 12px; font-size: 11px; color: var(--electric-cyan); font-weight: 700;
-        }
-        .reel-modal-sheet {
-            position: absolute; inset: 0; background: rgba(5, 8, 17, 0.94); z-index: 120;
-            display: none; flex-direction: column; justify-content: center; padding: 20px;
-        }
-        .reel-comments-drawer {
-            position: absolute; left: 0; right: 0; bottom: 0; height: 56%; background: #0F172A;
-            border-top: 1.5px solid var(--electric-cyan); border-radius: 24px 24px 0 0; z-index: 130;
-            display: none; flex-direction: column; padding: 14px;
-        }
+        .reel-audio-tag { display: inline-flex; align-items: center; gap: 6px; background: rgba(29, 140, 248, 0.22); border: 1px solid rgba(0, 212, 255, 0.35); padding: 4px 10px; border-radius: 12px; font-size: 11px; color: var(--electric-cyan); font-weight: 700; }
+        .reel-modal-sheet { position: absolute; inset: 0; background: rgba(5, 8, 17, 0.94); z-index: 120; display: none; flex-direction: column; justify-content: center; padding: 18px; }
+        .reel-comments-drawer { position: absolute; left: 0; right: 0; bottom: 0; height: 58%; background: #0F172A; border-top: 1.5px solid var(--electric-cyan); border-radius: 24px 24px 0 0; z-index: 130; display: none; flex-direction: column; padding: 14px; }
 
         /* ================= LIVE CAMERA ================= */
         #cameraPage { background: #050811; }
-        .cam-viewport { position: relative; flex: 1; width: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .cam-viewport { position: relative; flex: 1; min-height: 0; width: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center; }
         #liveVideo, #capturedPhotoPreview { width: 100%; height: 100%; object-fit: cover; }
         #capturedPhotoPreview { display: none; }
-        .cam-top-overlay { position: absolute; top: 14px; left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: center; z-index: 15; }
-        .filter-strip { position: absolute; bottom: 168px; width: 100%; display: flex; justify-content: center; gap: 8px; padding: 0 12px; z-index: 16; overflow-x: auto; }
-        .filter-pill { background: rgba(11, 16, 33, 0.8); border: 1px solid rgba(255,255,255,0.2); color: #CBD5E1; padding: 5px 11px; border-radius: 16px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+        .cam-top-overlay { position: absolute; top: calc(12px + env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: center; z-index: 15; }
+        .filter-strip { position: absolute; bottom: 106px; width: 100%; display: flex; justify-content: flex-start; gap: 7px; padding: 0 12px; z-index: 16; overflow-x: auto; scrollbar-width: none; }
+        .filter-strip::-webkit-scrollbar { display: none; }
+        .filter-pill { background: rgba(11, 16, 33, 0.85); border: 1px solid rgba(255,255,255,0.2); color: #CBD5E1; padding: 5px 11px; border-radius: 16px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; }
         .filter-pill.active { background: var(--neon-blue); border-color: var(--electric-cyan); color: #fff; }
-        .cam-controls-bar { position: absolute; bottom: 92px; width: 100%; display: flex; justify-content: center; align-items: center; z-index: 15; }
-        .aura-shutter-btn { width: 72px; height: 72px; border-radius: 50%; border: 4px solid var(--electric-cyan); background: rgba(29, 140, 248, 0.22); cursor: pointer; }
+        .cam-controls-bar { position: absolute; bottom: 20px; width: 100%; display: flex; justify-content: center; align-items: center; z-index: 15; }
+        .aura-shutter-btn { width: 70px; height: 70px; border-radius: 50%; border: 4px solid var(--electric-cyan); background: rgba(29, 140, 248, 0.25); cursor: pointer; }
         .snap-editor-overlay {
-            display: none; position: absolute; bottom: 90px; left: 12px; right: 12px;
-            background: rgba(11, 16, 33, 0.92); border: 1.5px solid var(--border-glow);
-            border-radius: 22px; padding: 12px; flex-direction: column; gap: 9px; z-index: 20;
+            display: none; position: absolute; bottom: 16px; left: 12px; right: 12px;
+            background: rgba(11, 16, 33, 0.94); border: 1.5px solid var(--border-glow);
+            border-radius: 22px; padding: 12px; flex-direction: column; gap: 8px; z-index: 20;
         }
-        .snap-editor-actions { display: flex; gap: 6px; }
+        .snap-editor-actions { display: flex; gap: 6px; flex-wrap: wrap; }
         .btn-retake { background: rgba(255, 75, 110, 0.2); border: 1px solid #FF4B6E; color: #FF4B6E; padding: 9px 11px; border-radius: 13px; font-weight: 800; font-size: 12px; cursor: pointer; }
-        .btn-post-reel { background: rgba(255, 215, 0, 0.18); border: 1px solid var(--gold-plus); color: var(--gold-plus); padding: 9px 11px; border-radius: 13px; font-weight: 800; font-size: 11.5px; cursor: pointer; }
-        .btn-story-post { flex: 1; background: linear-gradient(135deg, #1D8CF8, #00D4FF); border: none; color: #fff; padding: 9px; border-radius: 13px; font-weight: 800; font-size: 11.5px; cursor: pointer; }
-        .btn-send-friend { background: rgba(0, 230, 118, 0.18); border: 1px solid var(--online-green); color: var(--online-green); padding: 9px 11px; border-radius: 13px; font-weight: 800; font-size: 11.5px; cursor: pointer; }
+        .btn-post-reel { background: rgba(255, 215, 0, 0.18); border: 1px solid var(--gold-plus); color: var(--gold-plus); padding: 9px 10px; border-radius: 13px; font-weight: 800; font-size: 11px; cursor: pointer; }
+        .btn-story-post { flex: 1; background: linear-gradient(135deg, #1D8CF8, #00D4FF); border: none; color: #fff; padding: 9px; border-radius: 13px; font-weight: 800; font-size: 11px; cursor: pointer; }
+        .btn-send-friend { background: rgba(0, 230, 118, 0.18); border: 1px solid var(--online-green); color: var(--online-green); padding: 9px 10px; border-radius: 13px; font-weight: 800; font-size: 11px; cursor: pointer; }
 
         /* ================= CARDS & PROFILE ================= */
-        .story-item-card { background: rgba(20, 27, 48, 0.88); border: 1.5px solid var(--electric-cyan); border-radius: 18px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
+        .story-item-card { background: rgba(20, 27, 48, 0.88); border: 1.5px solid var(--electric-cyan); border-radius: 18px; padding: 12px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; }
         .search-box-wrap { position: relative; margin-bottom: 4px; }
-        .search-input { width: 100%; background: rgba(15, 22, 42, 0.85); border: 1.5px solid var(--border-glow); border-radius: 22px; padding: 12px 16px 12px 42px; color: #fff; font-size: 14px; outline: none; }
-        .search-icon { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 16px; color: var(--electric-cyan); }
-        .user-card, .chat-list-item { background: rgba(20, 27, 48, 0.82); border: 1px solid rgba(29, 140, 248, 0.28); border-radius: 18px; padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; cursor: pointer; }
+        .search-input { width: 100%; background: rgba(15, 22, 42, 0.85); border: 1.5px solid var(--border-glow); border-radius: 22px; padding: 11px 16px 11px 40px; color: #fff; font-size: 14px; outline: none; }
+        .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 15px; color: var(--electric-cyan); }
+        .user-card, .chat-list-item { background: rgba(20, 27, 48, 0.82); border: 1px solid rgba(29, 140, 248, 0.28); border-radius: 18px; padding: 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; }
         .chat-list-item.ai-pinned-card { background: linear-gradient(135deg, rgba(29, 140, 248, 0.22), rgba(124, 77, 255, 0.22)); border: 1.5px solid var(--electric-cyan); }
-        .user-left { display: flex; align-items: center; gap: 11px; flex: 1; min-width: 0; }
+        .user-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
         .user-meta { overflow: hidden; }
-        .user-meta h4 { font-size: 14px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .user-meta h4 { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .user-meta p { font-size: 11px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .add-btn { background: var(--neon-blue); color: #fff; border: none; padding: 7px 14px; border-radius: 14px; font-size: 12px; font-weight: 800; cursor: pointer; }
+        .add-btn { background: var(--neon-blue); color: #fff; border: none; padding: 7px 12px; border-radius: 14px; font-size: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
         .add-btn.added { background: rgba(0, 230, 118, 0.15); color: var(--online-green); border: 1px solid rgba(0, 230, 118, 0.4); }
 
-        .profile-hero { background: rgba(18, 25, 45, 0.85); border: 1px solid var(--border-glow); border-radius: 24px; padding: 18px 16px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 7px; }
-        .big-avatar { width: 78px; height: 78px; border-radius: 50%; border: 2.5px solid var(--electric-cyan); display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 900; color: #fff; overflow: hidden; cursor: pointer; }
+        .profile-hero { background: rgba(18, 25, 45, 0.85); border: 1px solid var(--border-glow); border-radius: 24px; padding: 16px 14px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+        .big-avatar { width: 74px; height: 74px; border-radius: 50%; border: 2.5px solid var(--electric-cyan); display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 900; color: #fff; overflow: hidden; cursor: pointer; }
         .big-avatar img { width: 100%; height: 100%; object-fit: cover; }
-        .aura-plus-banner { width: 100%; background: linear-gradient(135deg, rgba(255, 215, 0, 0.18), rgba(29, 140, 248, 0.25)); border: 1.5px solid var(--gold-plus); border-radius: 18px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
-        .stats-row { display: flex; width: 100%; gap: 8px; margin-top: 6px; }
-        .stat-box { flex: 1; background: rgba(255,255,255,0.04); border: 1px solid rgba(29, 140, 248, 0.25); border-radius: 14px; padding: 9px; }
-        .stat-box h3 { font-size: 15px; color: var(--electric-cyan); }
-        .stat-box span { font-size: 10.5px; color: var(--text-dim); }
-        .signout-btn { background: rgba(255, 75, 110, 0.16); border: 1px solid #FF4B6E; color: #FF4B6E; padding: 12px; border-radius: 16px; font-size: 14px; font-weight: 800; cursor: pointer; margin-top: 4px; width: 100%; }
+        .aura-plus-banner { width: 100%; background: linear-gradient(135deg, rgba(255, 215, 0, 0.18), rgba(29, 140, 248, 0.25)); border: 1.5px solid var(--gold-plus); border-radius: 18px; padding: 11px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; }
+        .stats-row { display: flex; width: 100%; gap: 8px; margin-top: 4px; }
+        .stat-box { flex: 1; background: rgba(255,255,255,0.04); border: 1px solid rgba(29, 140, 248, 0.25); border-radius: 14px; padding: 8px; }
+        .stat-box h3 { font-size: 14.5px; color: var(--electric-cyan); }
+        .stat-box span { font-size: 10px; color: var(--text-dim); }
+        .signout-btn { background: rgba(255, 75, 110, 0.16); border: 1px solid #FF4B6E; color: #FF4B6E; padding: 11px; border-radius: 16px; font-size: 13.5px; font-weight: 800; cursor: pointer; width: 100%; }
 
-        /* ================= CHAT STREAM ================= */
-        .in-chat-search-bar { display: none; padding: 8px 12px; background: rgba(15, 23, 42, 0.96); border-bottom: 1px solid rgba(0, 212, 255, 0.3); z-index: 22; }
+        /* ================= CHAT ROOM (FLEX COLUMN SO INPUT BAR NEVER HIDES) ================= */
+        .in-chat-search-bar { display: none; padding: 8px 12px; background: rgba(15, 23, 42, 0.96); border-bottom: 1px solid rgba(0, 212, 255, 0.3); flex-shrink: 0; }
         .in-chat-search-bar input { width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(29, 140, 248, 0.4); border-radius: 14px; padding: 7px 12px; color: #fff; font-size: 13px; outline: none; }
-        .ai-quick-chips { display: none; gap: 6px; padding: 6px 12px; overflow-x: auto; background: rgba(11, 16, 33, 0.85); border-bottom: 1px solid rgba(29, 140, 248, 0.2); scrollbar-width: none; }
+        .ai-quick-chips { display: none; gap: 6px; padding: 6px 12px; overflow-x: auto; background: rgba(11, 16, 33, 0.85); border-bottom: 1px solid rgba(29, 140, 248, 0.2); scrollbar-width: none; flex-shrink: 0; }
         .ai-quick-chips::-webkit-scrollbar { display: none; }
         .ai-chip-btn { background: rgba(29, 140, 248, 0.18); border: 1px solid rgba(0, 212, 255, 0.4); color: #E0F2FE; font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 14px; white-space: nowrap; cursor: pointer; }
-        .chat-stream { flex: 1; padding: 14px 14px 115px 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 11px; }
+        .chat-stream { flex: 1; min-height: 0; padding: 12px 12px 16px 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; width: 100%; }
         .msg-row { display: flex; flex-direction: column; max-width: 85%; animation: popMsg 0.22s ease; }
         .msg-row.me { align-self: flex-end; align-items: flex-end; }
         .msg-row.friend { align-self: flex-start; align-items: flex-start; }
-        .sender-label-above { font-size: 10.5px; color: var(--text-dim); margin-bottom: 3px; padding-left: 6px; }
         .reply-quote-box { background: rgba(0, 0, 0, 0.28); border-left: 3px solid var(--electric-cyan); padding: 5px 8px; border-radius: 8px; font-size: 11.5px; color: #E2E8F0; margin-bottom: 4px; }
-        .chat-bubble { padding: 10px 14px; font-size: 14px; line-height: 1.45; cursor: pointer; word-wrap: break-word; display: inline-flex; flex-direction: column; gap: 4px; position: relative; }
+        .chat-bubble { padding: 10px 13px; font-size: 14px; line-height: 1.45; cursor: pointer; word-wrap: break-word; display: inline-flex; flex-direction: column; gap: 4px; position: relative; }
         .friend .chat-bubble { background-color: var(--bubble-friend); color: #FFFFFF; border-radius: 19px 19px 19px 5px; border: 1px solid rgba(0, 212, 255, 0.18); }
         .me .chat-bubble { background: linear-gradient(135deg, #0D6EFD, #0088FF); color: #FFFFFF; border-radius: 19px 19px 5px 19px; }
         .msg-reaction-pill { position: absolute; bottom: -9px; right: 8px; background: #0F172A; border: 1px solid rgba(0, 212, 255, 0.45); border-radius: 12px; padding: 1px 6px; font-size: 12px; }
         .inline-time { font-size: 10px; opacity: 0.72; align-self: flex-end; margin-top: 2px; }
         .replying-to-banner { display: none; justify-content: space-between; align-items: center; background: rgba(15, 23, 42, 0.96); border: 1px solid var(--electric-cyan); border-radius: 14px; padding: 6px 12px; margin-bottom: 6px; font-size: 12px; }
-        .voice-pill { display: flex; align-items: center; gap: 8px; min-width: 145px; }
+        .voice-pill { display: flex; align-items: center; gap: 8px; min-width: 135px; }
         .voice-bars { letter-spacing: 1px; font-weight: 900; color: var(--electric-cyan); font-size: 12px; }
 
-        /* ================= VIEWER CHARACTER POP-OUT ================= */
-        .bottom-dock-wrapper { position: relative; padding: 0 10px 10px 10px; z-index: 30; }
+        .bottom-dock-wrapper { flex-shrink: 0; position: relative; padding: 0 10px calc(10px + env(safe-area-inset-bottom)) 10px; z-index: 30; width: 100%; }
         .snap-peeker-zone {
-            position: absolute; left: 16px; bottom: 52px; display: flex; align-items: flex-end; z-index: 24;
-            transform: translateY(105px) scale(0.86); opacity: 0;
+            position: absolute; left: 14px; bottom: 54px; display: flex; align-items: flex-end; z-index: 24;
+            transform: translateY(105px) scale(0.86); opacity: 0; max-width: calc(100% - 28px);
             transition: transform 0.48s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
         }
         .snap-peeker-zone.state-seen-popout { transform: translateY(2px) scale(1); opacity: 1; }
-        .snap-peeker-zone.state-watching { transform: translateY(-2px) scale(1.03) rotate(-2deg); opacity: 1; }
-        .snap-peeker-zone.state-typing { transform: translateY(-4px) scale(1.05); opacity: 1; }
+        .snap-peeker-zone.state-typing { transform: translateY(-4px) scale(1.04); opacity: 1; }
         .snap-peeker-zone.state-half { transform: translateY(36px) scale(0.95); opacity: 0.9; }
-        .custom-meta-avatar-frame { width: 86px; height: 92px; border-radius: 22px 22px 8px 8px; overflow: hidden; border: 2px solid var(--electric-cyan); background: #0F172A; display: none; }
+        .custom-meta-avatar-frame { width: 78px; height: 84px; border-radius: 20px 20px 8px 8px; overflow: hidden; border: 2px solid var(--electric-cyan); background: #0F172A; display: none; flex-shrink: 0; }
         .custom-meta-avatar-frame img, .custom-meta-avatar-frame video { width: 100%; height: 100%; object-fit: cover; }
-        .gta-realistic-svg { width: 88px; height: 92px; cursor: pointer; }
-        .snap-hands-overlay { position: absolute; left: 34px; bottom: 50px; width: 50px; height: 16px; z-index: 38; pointer-events: none; opacity: 0; transform: translateY(15px); transition: all 0.38s ease; }
-        .snap-hands-overlay.visible { opacity: 1; transform: translateY(0); }
+        .gta-realistic-svg { width: 78px; height: 84px; cursor: pointer; flex-shrink: 0; }
         .snap-speech-bubble {
             background: linear-gradient(135deg, rgba(9, 15, 34, 0.97), rgba(18, 28, 56, 0.96));
             border: 1.5px solid var(--electric-cyan); border-radius: 16px 16px 16px 2px;
-            padding: 6px 12px; margin-left: 4px; margin-bottom: 30px; color: #fff; font-size: 11px; font-weight: 800; line-height: 1.3; white-space: nowrap;
+            padding: 6px 10px; margin-left: 4px; margin-bottom: 26px; color: #fff; font-size: 11px; font-weight: 800; line-height: 1.25; max-width: 62vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
         }
-        .viewer-role-tag { font-size: 9.5px; color: var(--electric-cyan); text-transform: uppercase; display: block; }
+        .viewer-role-tag { font-size: 9px; color: var(--electric-cyan); text-transform: uppercase; display: block; }
         .snap-speech-bubble .green-status { color: var(--online-green); display: inline-flex; align-items: center; gap: 4px; }
-        .glowing-input-outer { background: rgba(11, 16, 33, 0.97); border: 1.5px solid var(--border-glow); border-radius: 30px; padding: 4px 5px; position: relative; z-index: 32; }
-        .glowing-input-inner { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 26px; padding: 3px 5px 3px 10px; display: flex; align-items: center; gap: 6px; }
-        .input-icon-btn { background: transparent; border: none; color: #CBD5E1; font-size: 18px; cursor: pointer; display: flex; align-items: center; }
+        .glowing-input-outer { background: rgba(11, 16, 33, 0.97); border: 1.5px solid var(--border-glow); border-radius: 30px; padding: 4px 5px; position: relative; z-index: 32; width: 100%; }
+        .glowing-input-inner { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 26px; padding: 3px 5px 3px 10px; display: flex; align-items: center; gap: 5px; }
+        .input-icon-btn { background: transparent; border: none; color: #CBD5E1; font-size: 17px; cursor: pointer; display: flex; align-items: center; flex-shrink: 0; }
         .chat-text-field { flex: 1; background: transparent; border: none; outline: none; color: #fff; font-size: 14px; padding: 6px 2px; min-width: 0; }
+        .chat-text-field::placeholder { color: #94A3B8; }
         .blue-send-circle { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #1D8CF8, #0072FF); border: none; color: #fff; font-size: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
 
         .snap-pill-msg { background: linear-gradient(135deg, rgba(29, 140, 248, 0.25), rgba(0, 212, 255, 0.2)); border: 1.5px solid var(--electric-cyan); padding: 9px 14px; border-radius: 18px; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 8px; cursor: pointer; }
         .snap-pill-msg.viewed { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.15); color: var(--text-dim); }
-        .snap-overlay { position: absolute; inset: 0; background: rgba(7, 11, 23, 0.97); z-index: 150; display: none; flex-direction: column; justify-content: space-between; padding: 20px; }
+        .snap-overlay { position: fixed; inset: 0; background: rgba(7, 11, 23, 0.97); z-index: 150; display: none; flex-direction: column; justify-content: space-between; padding: 20px; }
         .snap-viewer-top { display: flex; align-items: center; gap: 12px; }
         .progress-track { flex: 1; height: 4px; background: rgba(255,255,255,0.15); border-radius: 4px; overflow: hidden; }
         .progress-bar { height: 100%; width: 100%; background: var(--electric-cyan); }
@@ -458,13 +420,8 @@
         <div class="auth-screen-wrap">
             <div class="auth-hero-top">
                 <div class="auth-shield-icon">
-                    <svg width="28" height="30" viewBox="0 0 28 30" fill="none">
-                        <defs>
-                            <linearGradient id="shieldFill" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="#6366F1"/>
-                                <stop offset="100%" stop-color="#8B5CF6"/>
-                            </linearGradient>
-                        </defs>
+                    <svg width="26" height="28" viewBox="0 0 28 30" fill="none">
+                        <defs><linearGradient id="shieldFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#6366F1"/><stop offset="100%" stop-color="#8B5CF6"/></linearGradient></defs>
                         <path d="M14 2L4 6.2V14.2C4 20.5 8.2 26.2 14 28C19.8 26.2 24 20.5 24 14.2V6.2L14 2Z" fill="url(#shieldFill)"/>
                         <path d="M14 6.5L8.2 9.1V14.1C8.2 18.1 10.7 21.8 14 23C17.3 21.8 19.8 18.1 19.8 14.1V9.1L14 6.5Z" fill="#FFFFFF" fill-opacity="0.32"/>
                     </svg>
@@ -479,26 +436,17 @@
                 <div id="signupFields" style="display:none; flex-direction:column; gap:10px;">
                     <div>
                         <label class="auth-field-label">Full Name</label>
-                        <div class="auth-input-box">
-                            <span class="left-ico">👤</span>
-                            <input type="text" id="regName" placeholder="Your full name">
-                        </div>
+                        <div class="auth-input-box"><span class="left-ico">👤</span><input type="text" id="regName" placeholder="Your full name"></div>
                     </div>
                     <div>
                         <label class="auth-field-label">Bio / Status</label>
-                        <div class="auth-input-box">
-                            <span class="left-ico">⚡</span>
-                            <input type="text" id="regBio" placeholder="Online & active">
-                        </div>
+                        <div class="auth-input-box"><span class="left-ico">⚡</span><input type="text" id="regBio" placeholder="Online & active"></div>
                     </div>
                 </div>
 
                 <div>
                     <label class="auth-field-label">Email or Username</label>
-                    <div class="auth-input-box">
-                        <span class="left-ico">✉️</span>
-                        <input type="text" id="authUsername" placeholder="you@example.com" value="abhishek_dev">
-                    </div>
+                    <div class="auth-input-box"><span class="left-ico">✉️</span><input type="text" id="authUsername" placeholder="you@example.com" value="abhishek_dev"></div>
                 </div>
 
                 <div>
@@ -510,39 +458,29 @@
                     </div>
                 </div>
 
-                <div class="forgot-link-row">
-                    <button type="button" class="forgot-link-btn" onclick="handleForgotPassword()">Forgot Password?</button>
-                </div>
-
+                <div class="forgot-link-row"><button type="button" class="forgot-link-btn" onclick="handleForgotPassword()">Forgot Password?</button></div>
                 <button type="button" class="auth-login-gradient-btn" id="authSubmitBtn" onclick="handleAuthSubmit()">Log In</button>
-
                 <div class="or-continue-divider">Or continue with</div>
 
                 <div class="social-row-btns">
-                    <button type="button" class="social-half-btn" onclick="quickDemoLogin('rohit_kumar', '123')">
-                        <span>G</span><span>Google</span>
-                    </button>
-                    <button type="button" class="social-half-btn" onclick="toggleAuthMode('signup')">
-                        <span></span><span>Apple</span>
-                    </button>
+                    <button type="button" class="social-half-btn" onclick="quickDemoLogin('rohit_kumar', '123')"><span>G</span><span>Google</span></button>
+                    <button type="button" class="social-half-btn" onclick="toggleAuthMode('signup')"><span></span><span>Apple</span></button>
                 </div>
             </div>
 
-            <div class="auth-bottom-signup" id="authFooterSwitch">
-                Don't have an account? <span onclick="toggleAuthMode()">Sign Up</span>
-            </div>
+            <div class="auth-bottom-signup" id="authFooterSwitch">Don't have an account? <span onclick="toggleAuthMode()">Sign Up</span></div>
         </div>
     </div>
 
-    <!-- ==================== PAGE 2: CHATS LIST (WITH VISIBLE TOP SEARCH BAR & NAV DOCK) ==================== -->
+    <!-- ==================== PAGE 2: CHATS LIST ==================== -->
     <div class="page" id="chatsListPage">
         <div class="neon-header">
-            <div style="display:flex; align-items:center; gap:8px;">
-                <h2 style="font-size:17px; font-weight:800;">⚡ Aura Chats</h2>
+            <div class="header-left">
+                <h2 style="font-size:16.5px; font-weight:800; white-space:nowrap;">⚡ Aura Chats</h2>
                 <span class="live-sync-pill" id="fbConnBadge"><span class="green-dot"></span> LIVE</span>
             </div>
-            <div style="display:flex; gap:6px; align-items:center;">
-                <button class="pill-tag" onclick="navigateTo('searchPage')">🔍 Find</button>
+            <div class="header-actions">
+                <button class="pill-tag" onclick="signOutUser()">🔄 Switch</button>
                 <div class="pill-tag" id="myTopTag">@user</div>
             </div>
         </div>
@@ -554,21 +492,11 @@
         <div class="scroll-content" id="friendsChatList"></div>
 
         <div class="nav-dock">
-            <div class="nav-item active" onclick="navigateTo('chatsListPage')">
-                <span class="icon">💬</span><span>Chats</span>
-            </div>
-            <div class="nav-item" onclick="navigateTo('cameraPage')">
-                <span class="icon">📷</span><span>Camera</span>
-            </div>
-            <div class="nav-item" onclick="navigateTo('reelsPage')">
-                <span class="icon">🎬</span><span>Reels</span>
-            </div>
-            <div class="nav-item" onclick="navigateTo('storiesPage')">
-                <span class="icon">🔥</span><span>Stories</span>
-            </div>
-            <div class="nav-item" onclick="navigateTo('profilePage')">
-                <span class="icon">👤</span><span>Profile</span>
-            </div>
+            <div class="nav-item active" onclick="navigateTo('chatsListPage')"><span class="icon">💬</span><span>Chats</span></div>
+            <div class="nav-item" onclick="navigateTo('cameraPage')"><span class="icon">📷</span><span>Camera</span></div>
+            <div class="nav-item" onclick="navigateTo('reelsPage')"><span class="icon">🎬</span><span>Reels</span></div>
+            <div class="nav-item" onclick="navigateTo('storiesPage')"><span class="icon">🔥</span><span>Stories</span></div>
+            <div class="nav-item" onclick="navigateTo('profilePage')"><span class="icon">👤</span><span>Profile</span></div>
         </div>
     </div>
 
@@ -579,7 +507,6 @@
                 <div class="pill-tag">📸 AURA Lenses</div>
                 <button class="icon-circle" onclick="flipLiveCamera()">🔄</button>
             </div>
-
             <video id="liveVideo" autoplay playsinline></video>
             <img id="capturedPhotoPreview" alt="Captured Snap">
             <canvas id="snapCanvas" style="display:none;"></canvas>
@@ -592,9 +519,7 @@
                 <button class="filter-pill" onclick="setCameraFilter('invert(90%) hue-rotate(90deg)', this)">👾 X-Ray</button>
             </div>
 
-            <div class="cam-controls-bar" id="camCaptureBar">
-                <button class="aura-shutter-btn" onclick="captureAuraSnap()"></button>
-            </div>
+            <div class="cam-controls-bar" id="camCaptureBar"><button class="aura-shutter-btn" onclick="captureAuraSnap()"></button></div>
 
             <div class="snap-editor-overlay" id="snapEditorOverlay">
                 <input type="text" class="glass-input" id="snapCaptionInput" placeholder="फोटो पर कैप्शन लिखें...">
@@ -608,28 +533,18 @@
         </div>
 
         <div class="nav-dock">
-            <div class="nav-item" onclick="navigateTo('chatsListPage')">
-                <span class="icon">💬</span><span>Chats</span>
-            </div>
-            <div class="nav-item active" onclick="navigateTo('cameraPage')">
-                <span class="icon">📷</span><span>Camera</span>
-            </div>
-            <div class="nav-item" onclick="navigateTo('reelsPage')">
-                <span class="icon">🎬</span><span>Reels</span>
-            </div>
-            <div class="nav-item" onclick="navigateTo('storiesPage')">
-                <span class="icon">🔥</span><span>Stories</span>
-            </div>
-            <div class="nav-item" onclick="navigateTo('profilePage')">
-                <span class="icon">👤</span><span>Profile</span>
-            </div>
+            <div class="nav-item" onclick="navigateTo('chatsListPage')"><span class="icon">💬</span><span>Chats</span></div>
+            <div class="nav-item active" onclick="navigateTo('cameraPage')"><span class="icon">📷</span><span>Camera</span></div>
+            <div class="nav-item" onclick="navigateTo('reelsPage')"><span class="icon">🎬</span><span>Reels</span></div>
+            <div class="nav-item" onclick="navigateTo('storiesPage')"><span class="icon">🔥</span><span>Stories</span></div>
+            <div class="nav-item" onclick="navigateTo('profilePage')"><span class="icon">👤</span><span>Profile</span></div>
         </div>
     </div>
 
     <!-- ==================== PAGE 4: 9:16 VERTICAL REELS SECTION ==================== -->
     <div class="page" id="reelsPage">
         <div class="reels-top-bar">
-            <h2 style="font-size:18px; font-weight:900;">🎬 Aura Reels</h2>
+            <h2 style="font-size:17px; font-weight:900;">🎬 Aura Reels</h2>
             <button class="pill-tag" style="background:rgba(11,16,33,0.85);" onclick="openReelUploadModal()">+ Post Reel</button>
         </div>
 
@@ -638,21 +553,12 @@
         <div class="reel-modal-sheet" id="reelUploadModal">
             <div class="form-card">
                 <h3 style="color:var(--electric-cyan);">🎬 Upload New 9:16 Reel</h3>
-                <div class="field-group">
-                    <label>Select Video from Phone</label>
-                    <input type="file" id="reelVideoFileInput" accept="video/*" class="glass-input">
-                </div>
-                <div class="field-group">
-                    <label>Reel Caption & Hashtags</label>
-                    <input type="text" id="reelCaptionInput" class="glass-input" placeholder="e.g. Night Ride 🔥 #AuraReels">
-                </div>
-                <div class="field-group">
-                    <label>Audio / Music Track Name</label>
-                    <input type="text" id="reelAudioInput" class="glass-input" value="Original Audio • Aura Beats ⚡">
-                </div>
-                <div style="display:flex; gap:10px; margin-top:6px;">
+                <div class="field-group"><label>Select Video from Phone</label><input type="file" id="reelVideoFileInput" accept="video/*" class="glass-input"></div>
+                <div class="field-group"><label>Reel Caption & Hashtags</label><input type="text" id="reelCaptionInput" class="glass-input" placeholder="e.g. Night Ride 🔥 #AuraReels"></div>
+                <div class="field-group"><label>Audio / Music Track Name</label><input type="text" id="reelAudioInput" class="glass-input" value="Original Audio • Aura Beats ⚡"></div>
+                <div style="display:flex; gap:10px; margin-top:4px;">
                     <button class="btn-retake" style="flex:1;" onclick="closeReelUploadModal()">Cancel</button>
-                    <button class="primary-btn" style="flex:2; margin-top:0;" onclick="publishVideoReel()">🚀 Publish Reel</button>
+                    <button class="primary-btn" style="flex:2;" onclick="publishVideoReel()">🚀 Publish Reel</button>
                 </div>
             </div>
         </div>
@@ -670,25 +576,15 @@
         </div>
 
         <div class="nav-dock">
-            <div class="nav-item" onclick="navigateTo('chatsListPage')">
-                <span class="icon">💬</span><span>Chats</span>
-            </div>
-            <div class="nav-item" onclick="navigateTo('cameraPage')">
-                <span class="icon">📷</span><span>Camera</span>
-            </div>
-            <div class="nav-item active" onclick="navigateTo('reelsPage')">
-                <span class="icon">🎬</span><span>Reels</span>
-            </div>
-            <div class="nav-item" onclick="navigateTo('storiesPage')">
-                <span class="icon">🔥</span><span>Stories</span>
-            </div>
-            <div class="nav-item" onclick="navigateTo('profilePage')">
-                <span class="icon">👤</span><span>Profile</span>
-            </div>
+            <div class="nav-item" onclick="navigateTo('chatsListPage')"><span class="icon">💬</span><span>Chats</span></div>
+            <div class="nav-item" onclick="navigateTo('cameraPage')"><span class="icon">📷</span><span>Camera</span></div>
+            <div class="nav-item active" onclick="navigateTo('reelsPage')"><span class="icon">🎬</span><span>Reels</span></div>
+            <div class="nav-item" onclick="navigateTo('storiesPage')"><span class="icon">🔥</span><span>Stories</span></div>
+            <div class="nav-item" onclick="navigateTo('profilePage')"><span class="icon">👤</span><span>Profile</span></div>
         </div>
     </div>
 
-    <!-- ==================== PAGE 5: 5-SECOND DISAPPEARING STORIES ==================== -->
+    <!-- ==================== PAGE 5: 5-SECOND STORIES ==================== -->
     <div class="page" id="storiesPage">
         <div class="neon-header">
             <h2 style="font-size:17px; font-weight:800;">🔥 Live Stories (5s)</h2>
@@ -698,62 +594,39 @@
         <div class="scroll-content" id="storiesFeedList"></div>
 
         <div class="nav-dock">
-            <div class="nav-item" onclick="navigateTo('chatsListPage')">
-                <span class="icon">💬</span><span>Chats</span>
-            </div>
-            <div class="nav-item" onclick="navigateTo('cameraPage')">
-                <span class="icon">📷</span><span>Camera</span>
-            </div>
-            <div class="nav-item" onclick="navigateTo('reelsPage')">
-                <span class="icon">🎬</span><span>Reels</span>
-            </div>
-            <div class="nav-item active" onclick="navigateTo('storiesPage')">
-                <span class="icon">🔥</span><span>Stories</span>
-            </div>
-            <div class="nav-item" onclick="navigateTo('profilePage')">
-                <span class="icon">👤</span><span>Profile</span>
-            </div>
+            <div class="nav-item" onclick="navigateTo('chatsListPage')"><span class="icon">💬</span><span>Chats</span></div>
+            <div class="nav-item" onclick="navigateTo('cameraPage')"><span class="icon">📷</span><span>Camera</span></div>
+            <div class="nav-item" onclick="navigateTo('reelsPage')"><span class="icon">🎬</span><span>Reels</span></div>
+            <div class="nav-item active" onclick="navigateTo('storiesPage')"><span class="icon">🔥</span><span>Stories</span></div>
+            <div class="nav-item" onclick="navigateTo('profilePage')"><span class="icon">👤</span><span>Profile</span></div>
         </div>
     </div>
 
-    <!-- ==================== PAGE 6: USER SEARCH ENGINE ==================== -->
+    <!-- ==================== PAGE 6: SEARCH ENGINE ==================== -->
     <div class="page" id="searchPage">
         <div class="neon-header">
             <div class="header-left">
                 <button class="icon-circle" onclick="navigateTo('chatsListPage')" style="border:none; background:transparent; font-size:20px;">←</button>
-                <h2 style="font-size:17px; font-weight:800;">🔍 Find Users & AI</h2>
+                <h2 style="font-size:16.5px; font-weight:800;">🔍 Find Users & AI</h2>
             </div>
             <div class="pill-tag" id="totalUsersBadge">0 Users</div>
         </div>
 
         <div class="scroll-content">
-            <div class="search-box-wrap">
-                <span class="search-icon">🔍</span>
-                <input type="text" class="search-input" id="userSearchInput" placeholder="Search name, @username, or bio..." oninput="renderSearchResults()">
-            </div>
+            <div class="search-box-wrap"><span class="search-icon">🔍</span><input type="text" class="search-input" id="userSearchInput" placeholder="Search name, @username, or bio..." oninput="renderSearchResults()"></div>
             <div id="searchResultsList" style="display:flex; flex-direction:column; gap:10px;"></div>
         </div>
 
         <div class="nav-dock">
-            <div class="nav-item" onclick="navigateTo('chatsListPage')">
-                <span class="icon">💬</span><span>Chats</span>
-            </div>
-            <div class="nav-item" onclick="navigateTo('cameraPage')">
-                <span class="icon">📷</span><span>Camera</span>
-            </div>
-            <div class="nav-item" onclick="navigateTo('reelsPage')">
-                <span class="icon">🎬</span><span>Reels</span>
-            </div>
-            <div class="nav-item" onclick="navigateTo('storiesPage')">
-                <span class="icon">🔥</span><span>Stories</span>
-            </div>
-            <div class="nav-item" onclick="navigateTo('profilePage')">
-                <span class="icon">👤</span><span>Profile</span>
-            </div>
+            <div class="nav-item" onclick="navigateTo('chatsListPage')"><span class="icon">💬</span><span>Chats</span></div>
+            <div class="nav-item" onclick="navigateTo('cameraPage')"><span class="icon">📷</span><span>Camera</span></div>
+            <div class="nav-item" onclick="navigateTo('reelsPage')"><span class="icon">🎬</span><span>Reels</span></div>
+            <div class="nav-item" onclick="navigateTo('storiesPage')"><span class="icon">🔥</span><span>Stories</span></div>
+            <div class="nav-item" onclick="navigateTo('profilePage')"><span class="icon">👤</span><span>Profile</span></div>
         </div>
     </div>
 
-    <!-- ==================== PAGE 7: PROFILE & AURA+ ==================== -->
+    <!-- ==================== PAGE 7: PROFILE & ACCOUNT CHANGER ==================== -->
     <div class="page" id="profilePage">
         <div class="neon-header">
             <h2 style="font-size:17px; font-weight:800;">👤 My Profile</h2>
@@ -765,15 +638,14 @@
                 <div class="big-avatar" id="profAvatar" onclick="document.getElementById('dpUploadInput').click()">A</div>
                 <input type="file" id="dpUploadInput" accept="image/*" style="display:none;" onchange="handleProfilePhotoUpload(event)">
                 <span style="font-size:11px; color:var(--text-dim);">Tap avatar to upload photo</span>
-                
                 <h2 id="profName">User Name</h2>
                 <p style="color:var(--electric-cyan); font-size:13px; font-weight:700;" id="profUsername">@username</p>
                 <p style="color:var(--text-dim); font-size:13px;" id="profBio">Bio</p>
 
                 <div class="aura-plus-banner" onclick="toggleAuraPlus()">
                     <div style="text-align:left;">
-                        <h4 style="color:#FFD700; font-size:14px;">👑 AURA+ Membership</h4>
-                        <p style="font-size:11px; color:#E2E8F0;" id="auraPlusSubtext">Unlock Golden Crown & 2x Streaks (₹99/mo)</p>
+                        <h4 style="color:#FFD700; font-size:13.5px;">👑 AURA+ Membership</h4>
+                        <p style="font-size:11px; color:#E2E8F0;">Unlock Golden Crown & 2x Streaks (₹99/mo)</p>
                     </div>
                     <span class="pill-tag" style="border-color:#FFD700; color:#FFD700;" id="auraPlusBtnText">Activate</span>
                 </div>
@@ -785,11 +657,11 @@
                 </div>
             </div>
 
-            <div class="form-card" style="margin-top:4px;">
+            <div class="form-card">
                 <div class="field-group"><label>Display Name</label><input type="text" class="glass-input" id="editNameInput"></div>
                 <div class="field-group"><label>Bio / Status</label><input type="text" class="glass-input" id="editBioInput"></div>
                 <button class="primary-btn" onclick="updateProfileDetails()">Save Profile</button>
-                <button class="signout-btn" onclick="signOutUser()">🚪 Switch Account / Sign Out</button>
+                <button class="signout-btn" onclick="signOutUser()">🔄 Switch Account / Sign Out</button>
             </div>
         </div>
 
@@ -808,29 +680,27 @@
             <div class="header-left">
                 <button class="icon-circle" onclick="closeChatRoom()" style="border:none; background:transparent; font-size:20px;">←</button>
                 <div class="avatar-ring" id="roomAvatar">R</div>
-                <div>
+                <div style="min-width:0;">
                     <div style="display:flex; align-items:center; gap:6px;">
-                        <h3 id="roomName" style="font-size:14.5px; font-weight:800;">Rohit Kumar</h3>
+                        <h3 id="roomName" style="font-size:14px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Rohit Kumar</h3>
                         <span class="streak-badge" id="roomStreakBadge">🔥 1</span>
                     </div>
                     <div class="online-status-row" id="roomPresenceRow">
                         <span class="green-dot" id="roomPresenceDot"></span>
-                        <span id="roomHeaderStatus">Firebase Real-Time</span>
+                        <span id="roomHeaderStatus" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Firebase Real-Time</span>
                     </div>
                 </div>
             </div>
             <div class="header-actions">
                 <button class="icon-circle" onclick="toggleInChatSearch()" title="Search Messages">🔎</button>
-                <button class="icon-circle" id="aiKeyBtn" style="display:none;" onclick="configureCustomAiKey()" title="Optional OpenRouter API Key">🔑</button>
-                <button class="icon-circle" onclick="document.getElementById('customMetaCharInput').click()" title="Set Character Photo/Video">🖼️</button>
+                <button class="icon-circle" id="aiKeyBtn" style="display:none;" onclick="configureCustomAiKey()" title="OpenRouter API Key">🔑</button>
+                <button class="icon-circle" onclick="document.getElementById('customMetaCharInput').click()" title="Set Character">🖼️</button>
                 <input type="file" id="customMetaCharInput" accept="image/*,video/*" style="display:none;" onchange="handleCustomCharacterUpload(event)">
                 <button class="icon-circle" onclick="clearCurrentChat()" title="Clear Chat">⋮</button>
             </div>
         </div>
 
-        <div class="in-chat-search-bar" id="inChatSearchBar">
-            <input type="text" id="inChatSearchInput" placeholder="Search messages in this chat..." oninput="renderRoomMessages()">
-        </div>
+        <div class="in-chat-search-bar" id="inChatSearchBar"><input type="text" id="inChatSearchInput" placeholder="Search messages in this chat..." oninput="renderRoomMessages()"></div>
 
         <div class="ai-quick-chips" id="aiQuickChips">
             <button class="ai-chip-btn" onclick="sendQuickPrompt('AURA ऐप के सारे फीचर्स बताओ')">⚡ App Features</button>
@@ -843,8 +713,8 @@
 
         <div class="bottom-dock-wrapper">
             <div class="replying-to-banner" id="replyingToBanner">
-                <div><span style="color:var(--electric-cyan); font-weight:800;">↩ Replying to: </span><span id="replyPreviewText">...</span></div>
-                <button style="background:none; border:none; color:#FF5E7E; font-weight:900; font-size:14px; cursor:pointer;" onclick="cancelReplyTarget()">✖</button>
+                <div style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"><span style="color:var(--electric-cyan); font-weight:800;">↩ Replying to: </span><span id="replyPreviewText">...</span></div>
+                <button style="background:none; border:none; color:#FF5E7E; font-weight:900; font-size:14px; cursor:pointer; margin-left:8px;" onclick="cancelReplyTarget()">✖</button>
             </div>
             
             <div class="snap-peeker-zone" id="snapPeekerZone">
@@ -874,8 +744,6 @@
                     <div class="green-status" id="bubbleViewerStatus">Opened & Seen <span class="green-dot"></span></div>
                 </div>
             </div>
-
-            <div class="snap-hands-overlay" id="snapHandsOverlay"></div>
 
             <div class="glowing-input-outer">
                 <div class="glowing-input-inner">
@@ -935,7 +803,7 @@
     onValue(ref(db, 'aura_seen_receipts'), (snap) => { if (snap.val() && window.onFirebaseSeenSync) window.onFirebaseSeenSync(snap.val()); });
     onValue(ref(db, 'aura_typing'), (snap) => { if (snap.val() && window.onFirebaseTypingSync) window.onFirebaseTypingSync(snap.val()); });
     onValue(ref(db, 'aura_stories'), (snap) => { if (window.onFirebaseStoriesSync) window.onFirebaseStoriesSync(snap.val() || {}); });
-    onValue(ref(db, 'aura_streaks'), (snap) => { if (snap.val() && window.onFirebaseStreaksSync) window.onFirebaseStreaksSync(snap.val()); });
+    onValue(ref(db, 'aura_streaks'), (snap) => { if (window.onFirebaseStreaksSync) window.onFirebaseStreaksSync(snap.val()); });
 </script>
 
 <script>
@@ -967,15 +835,8 @@
     let customOpenRouterKey = localStorage.getItem('aura_fb2_openrouter_key') || "";
 
     let authMode = 'login', activeChatPartner = null, replyingToMsg = null, idleHideTimer = null, snapViewTimeout = null, snapCountdownInterval = null, activeReelForComment = null, typingBroadcastTimeout = null, lastRenderedHash = "";
-    let activeCameraStream = null, cameraFacingMode = 'user', currentCameraFilter = 'none', capturedSnapDataURL = null, isCharacterVisible = false, touchStartY = 0, tapIdx = 0;
+    let activeCameraStream = null, cameraFacingMode = 'user', currentCameraFilter = 'none', capturedSnapDataURL = null, isCharacterVisible = false, tapIdx = 0;
     const tapReactions = ['gta_boss', 'seen_popout'];
-
-    const canvas = document.getElementById('sparkleCanvas');
-    const ctx = canvas.getContext('2d');
-    let particles = [];
-    function resizeCanvas() { const shell = document.getElementById('appShell'); canvas.width = shell.clientWidth; canvas.height = shell.clientHeight; }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
 
     function showToast(msg) { const toast = document.getElementById('toastBanner'); toast.innerText = msg; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2400); }
     function escapeHTML(str) { return String(str).replace(/[&<>'"]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag])); }
@@ -1012,7 +873,7 @@
         if (activeChatPartner.isBot) { statusEl.innerText = "24/7 Smart AI Online"; dotEl.className = "green-dot"; return; }
         const isTyping = typingStatusMap[`${activeChatPartner.username}__to__${currentUser.username}`] && (Date.now() - typingStatusMap[`${activeChatPartner.username}__to__${currentUser.username}`] < 3500);
         if (isTyping) { statusEl.innerText = "Typing... ✍️"; dotEl.className = "green-dot"; return; }
-        if (isUserOnlineNow(activeChatPartner.username)) { statusEl.innerText = "Online • Firebase Live"; dotEl.className = "green-dot"; }
+        if (isUserOnlineNow(activeChatPartner.username)) { statusEl.innerText = "Online • Live"; dotEl.className = "green-dot"; }
         else {
             const p = presenceMap[activeChatPartner.username];
             const t = p && p.lastSeen ? new Date(p.lastSeen).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : "recently";
@@ -1091,7 +952,7 @@
         localStorage.setItem('aura_fb2_current', JSON.stringify(currentUser));
         syncUserToFirebase(currentUser);
         if (window.setFirebaseOnlinePresence) window.setFirebaseOnlinePresence(currentUser.username);
-        showToast(`🔥 Welcome ${currentUser.name}!`);
+        showToast(`🔥 Switched to ${currentUser.name}!`);
         bootApp();
     }
 
@@ -1211,7 +1072,7 @@
             try { const calc = Function(`"use strict"; return (${mathClean})`)(); if (typeof calc === 'number' && isFinite(calc)) return `🧮 गणना: ${mathClean} = **${calc}**`; } catch (e) {}
         }
         if (['aura', 'app', 'featur', 'kaise', 'detail', 'kya', 'firebas', 'firebase'].some(w => lower.includes(w))) {
-            return `⚡ **AURA Pro v2 की पूरी डिटेल:**\n1️⃣ **Firebase Real-Time 2-User Chat:** दो फोन या टैब से लाइव चैट, Online/Last Seen और Typing।<br>2️⃣ **Viewer Seen Pop-Out 👁️:** मैसेज देखते ही देखने वाले का कैरेक्टर नीचे बार के ऊपर बाहर आता है।<br>3️⃣ **Reply, Reaction & Delete:** टैप से Reply, लॉन्ग-प्रेस से Reaction, डबल-टैप से Delete।<br>4️⃣ **9:16 Reels & 5s Stories:** शॉर्ट रील्स और 5 सेकंड में गायब होने वाली स्टोरीज़।`;
+            return `⚡ **AURA Pro v2 की पूरी डिटेल:**<br>1️⃣ **Firebase Real-Time 2-User Chat:** दो फोन या टैब से लाइव चैट, Online/Last Seen और Typing।<br>2️⃣ **Viewer Seen Pop-Out 👁️:** मैसेज देखते ही देखने वाले का कैरेक्टर नीचे बार के ऊपर बाहर आता है।<br>3️⃣ **Reply, Reaction & Delete:** टैप से Reply, लॉन्ग-प्रेस से Reaction, डबल-टैप से Delete।<br>4️⃣ **9:16 Reels & 5s Stories:** शॉर्ट रील्स और 5 सेकंड में गायब होने वाली स्टोरीज़।`;
         }
         if (['reel', 'vidio', 'video', 'upload'].some(w => lower.includes(w))) return `🎬 **Reels:** नीचे **🎬 Reels** टैब में जाकर **"+ Post Reel"** से वीडियो अपलोड करें।`;
         if (['stori', 'story', '5 sec', 'gayab'].some(w => lower.includes(w))) return `🔥 **5s Stories:** कैमरे से फोटो क्लिक करके **"🔥 Story (5s)"** दबाएं।`;
@@ -1303,7 +1164,6 @@
         stream.appendChild(row); stream.scrollTop = stream.scrollHeight;
     }
 
-    // Reels, Camera, Stories, Search & Profile helpers
     function renderReelsFeed() { const f = document.getElementById('reelsSnapFeed'); f.innerHTML = ""; reelsList.forEach(r => { const d = document.createElement('div'); d.className = 'reel-slide'; d.innerHTML = `<div class="reel-gradient-fallback" style="background:${r.bgGradient || '#070B17'}"><div class="reel-pulse-ring">${r.icon || '🎬'}</div><h3>@${escapeHTML(r.username)}</h3><p style="margin-top:6px; font-size:13px;">${escapeHTML(r.caption)}</p></div><div class="reel-actions-rail"><button class="reel-action-btn" onclick="toggleReelLike('${r.id}')"><div class="reel-action-circle">${r.likedByMe ? '❤️' : '🤍'}</div><span class="reel-action-label">${r.likes}</span></button><button class="reel-action-btn" onclick="openReelComments('${r.id}')"><div class="reel-action-circle">💬</div><span class="reel-action-label">${r.comments.length}</span></button></div><div class="reel-bottom-meta"><strong>${escapeHTML(r.name)}</strong><div class="reel-caption-text">${escapeHTML(r.caption)}</div><div class="reel-audio-tag">🎵 ${escapeHTML(r.audio)}</div></div>`; f.appendChild(d); }); }
     function toggleReelLike(id) { const r = reelsList.find(x => x.id === id); if (r) { r.likedByMe = !r.likedByMe; r.likes += r.likedByMe ? 1 : -1; renderReelsFeed(); } }
     function openReelUploadModal() { document.getElementById('reelUploadModal').style.display = 'flex'; }
